@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Module 5 — Sustainability & Future Mandates | Aqueduct Executive Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F35;--navy2:#142840;
+  --mod:#059669;--mod2:#10B981;--mod3:#D1FAE5;
+  --teal:#0A8B7F;--teal2:#0FB5A6;--teal3:#CCFBF1;
+  --gold:#B45309;--gold2:#F59E0B;--gold3:#FEF3C7;
+  --green:#047857;--green2:#D1FAE5;
+  --red:#B91C1C;--red2:#FEE2E2;
+  --blue:#1D4ED8;--blue2:#DBEAFE;
+  --purple:#6D28D9;--purple2:#EDE9FE;
+  --amber:#D97706;--amber2:#FEF3C7;
+  --sky:#0369A1;--sky2:#E0F2FE;
+  --ink:#0F172A;--muted:#64748B;
+  --border:rgba(15,23,42,.10);--border2:rgba(15,23,42,.18);
+  --bg:#F1F5F9;--bg2:#F8FAFC;--card:#FFFFFF;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'DM Sans','Segoe UI',Arial,sans-serif;
+  --mono:'DM Mono','Courier New',monospace;
+  --r:12px;--r2:18px;
+  --sh:0 2px 12px rgba(11,31,53,.08),0 1px 3px rgba(11,31,53,.04);
+  --sh2:0 8px 40px rgba(11,31,53,.12),0 2px 8px rgba(11,31,53,.06);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;-webkit-font-smoothing:antialiased;}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+
+/* HEADER */
+.prog-header{background:var(--navy);padding:0 28px;position:sticky;top:0;z-index:300;box-shadow:0 2px 20px rgba(0,0,0,.25);}
+.prog-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap;}
+.prog-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.prog-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--mod),var(--mod2));border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:16px;font-weight:900;color:#fff;}
+.prog-title{color:#fff;font-size:13px;font-weight:600;line-height:1.3;}
+.prog-title span{display:block;font-size:10px;font-weight:400;color:rgba(255,255,255,.45);letter-spacing:.06em;text-transform:uppercase;margin-top:1px;}
+.prog-phase-block{display:flex;flex-direction:column;gap:4px;flex:1;}
+.prog-phase-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.35);padding-left:2px;}
+.prog-dots{display:flex;gap:5px;flex-wrap:wrap;}
+.prog-dot{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid transparent;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:rgba(255,255,255,.35);cursor:pointer;transition:all .2s;position:relative;flex-shrink:0;}
+.prog-dot.active{background:var(--mod);border-color:var(--mod2);color:#fff;box-shadow:0 0 0 3px rgba(16,185,129,.3);}
+.prog-dot.done{background:rgba(5,150,105,.35);border-color:var(--mod2);color:var(--mod3);}
+.prog-dot.locked{opacity:.35;cursor:default;}
+.prog-dot[data-label]:hover::after{content:attr(data-label);position:absolute;top:calc(100%+6px);left:50%;transform:translateX(-50%);background:var(--navy2);color:#fff;font-size:10px;padding:3px 8px;border-radius:4px;white-space:nowrap;pointer-events:none;z-index:10;}
+.prog-divider{width:1px;height:28px;background:rgba(255,255,255,.15);flex-shrink:0;}
+.prog-score-wrap{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto;}
+.prog-score{font-size:12px;font-weight:700;color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);padding:4px 10px;border-radius:20px;}
+.prog-phase-pill{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.04em;text-transform:uppercase;}
+.prog-phase-pill.foundation{background:rgba(5,150,105,.2);color:var(--mod2);border:1px solid rgba(16,185,129,.3);}
+.prog-phase-pill.simulation{background:rgba(29,78,216,.2);color:#93C5FD;border:1px solid rgba(29,78,216,.3);}
+.module-nav{display:flex;gap:6px;}
+.mnav-btn{font-size:11px;font-weight:600;color:rgba(255,255,255,.45);background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:4px 10px;cursor:pointer;text-decoration:none;font-family:var(--sans);transition:all .15s;}
+.mnav-btn:hover{color:#fff;border-color:rgba(255,255,255,.3);}
+
+/* SCENE */
+.scene-wrap{display:none;}
+.scene-wrap.active{display:block;animation:fadeUp .35s ease-out;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.scene-main{max-width:1080px;margin:0 auto;padding:32px 24px 56px;}
+
+/* TYPE */
+.scene-tag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mod);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.scene-tag::before{content:'';display:inline-block;width:20px;height:2px;background:var(--mod);border-radius:1px;}
+.display{font-family:var(--serif);font-size:clamp(26px,4vw,40px);line-height:1.15;color:var(--navy);margin-bottom:12px;}
+.display em{color:var(--mod);font-style:italic;}
+.lead{font-size:15px;line-height:1.75;color:var(--muted);max-width:700px;margin-bottom:24px;}
+.body-text{font-size:14px;line-height:1.75;color:var(--ink);}
+.body-text strong{color:var(--navy);}
+.section-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+
+/* CARDS */
+.card{background:var(--card);border-radius:var(--r2);padding:24px;box-shadow:var(--sh);border:1px solid var(--border);margin-bottom:16px;}
+.card-navy{background:var(--navy);}
+.card-mod{background:linear-gradient(135deg,var(--mod3),#fff);border-color:rgba(5,150,105,.18);}
+.card-gold{background:linear-gradient(135deg,var(--gold3),#fff);border-color:rgba(180,83,9,.15);}
+.card-red{background:linear-gradient(135deg,var(--red2),#fff);border-color:rgba(185,28,28,.15);}
+.card-blue{background:linear-gradient(135deg,var(--blue2),#fff);border-color:rgba(29,78,216,.15);}
+.card-purple{background:linear-gradient(135deg,var(--purple2),#fff);border-color:rgba(109,40,217,.15);}
+
+/* PILLS */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:20px;}
+.pill-mod{background:var(--mod3);color:var(--mod);}
+.pill-gold{background:var(--gold3);color:var(--gold);}
+.pill-green{background:var(--green2);color:var(--green);}
+.pill-red{background:var(--red2);color:var(--red);}
+.pill-navy{background:rgba(11,31,53,.1);color:var(--navy);}
+.pill-blue{background:var(--blue2);color:var(--blue);}
+.pill-purple{background:var(--purple2);color:var(--purple);}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+@media(max-width:720px){.g2,.g3{grid-template-columns:1fr;}}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0;}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;}
+.kpi.mod{background:rgba(5,150,105,.06);border-color:rgba(5,150,105,.2);}
+.kpi.green{background:rgba(4,120,87,.06);border-color:rgba(4,120,87,.2);}
+.kpi.gold{background:rgba(180,83,9,.06);border-color:rgba(180,83,9,.2);}
+.kpi.red{background:rgba(185,28,28,.06);border-color:rgba(185,28,28,.2);}
+.kpi.blue{background:rgba(29,78,216,.06);border-color:rgba(29,78,216,.2);}
+.kpi .k-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:3px;}
+.kpi .k-val{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--navy);line-height:1.1;}
+.kpi .k-hint{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4;}
+
+/* CALLOUTS */
+.callout{border-radius:var(--r);padding:16px 18px;display:flex;gap:12px;margin:16px 0;}
+.callout .c-icon{font-size:18px;flex-shrink:0;line-height:1.2;}
+.callout .c-body{font-size:14px;line-height:1.7;color:var(--ink);}
+.callout .c-body strong{color:var(--navy);}
+.callout-mod{background:linear-gradient(135deg,var(--mod3),rgba(209,250,229,.4));border:1px solid rgba(5,150,105,.2);}
+.callout-gold{background:linear-gradient(135deg,var(--gold3),rgba(254,243,199,.4));border:1px solid rgba(180,83,9,.2);}
+.callout-red{background:linear-gradient(135deg,var(--red2),rgba(254,226,226,.4));border:1px solid rgba(185,28,28,.2);}
+.callout-blue{background:linear-gradient(135deg,var(--blue2),rgba(219,234,254,.4));border:1px solid rgba(29,78,216,.2);}
+.callout-navy{background:linear-gradient(135deg,rgba(20,40,64,.95),rgba(11,31,53,.9));border:1px solid rgba(255,255,255,.08);}
+.callout-navy .c-body{color:rgba(255,255,255,.85);}
+.callout-navy .c-body strong{color:#fff;}
+
+/* 3-YEAR TRAJECTORY INTERACTIVE */
+.traj-selector{display:flex;gap:10px;margin:16px 0 20px;}
+.traj-btn{flex:1;padding:12px;border-radius:var(--r);border:2px solid var(--border);background:var(--card);cursor:pointer;text-align:center;font-family:var(--sans);transition:all .18s;}
+.traj-btn:hover{border-color:var(--mod);}
+.traj-btn.active{border-color:var(--mod);background:var(--mod3);}
+.traj-btn .tb-year{font-size:14px;font-weight:800;color:var(--navy);}
+.traj-btn .tb-total{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--mod);margin-top:2px;}
+.traj-btn .tb-label{font-size:10px;color:var(--muted);margin-top:2px;}
+.traj-panel{display:none;}
+.traj-panel.active{display:block;animation:fadeUp .25s ease-out;}
+.layer-bar-wrap{display:flex;flex-direction:column;gap:8px;margin:14px 0;}
+.layer-bar-item{display:flex;align-items:center;gap:10px;}
+.layer-bar-label{font-size:12px;font-weight:600;color:var(--navy);width:160px;flex-shrink:0;}
+.layer-bar-track{flex:1;height:24px;background:var(--bg2);border-radius:6px;overflow:hidden;border:1px solid var(--border);}
+.layer-bar-fill{height:100%;border-radius:6px;transition:width .6s ease;display:flex;align-items:center;padding-left:8px;}
+.layer-bar-fill span{font-size:11px;font-weight:700;color:#fff;white-space:nowrap;}
+.layer-bar-val{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--navy);width:70px;text-align:right;flex-shrink:0;}
+.traj-summary{background:linear-gradient(135deg,var(--navy),#1e3a5f);border-radius:var(--r);padding:14px 18px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.traj-sum-item{text-align:center;}
+.traj-sum-val{font-family:var(--mono);font-size:20px;font-weight:700;color:#fff;}
+.traj-sum-label{font-size:10px;color:rgba(255,255,255,.5);margin-top:2px;}
+
+/* KPI READINESS BUILDER */
+.kpi-cat{margin-bottom:20px;}
+.kpi-cat-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--mod);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--mod3);}
+.kpi-items{display:flex;flex-direction:column;gap:8px;}
+.kpi-item{border:1.5px solid var(--border);border-radius:var(--r);overflow:hidden;transition:border-color .2s;}
+.kpi-item.tracking{border-color:var(--mod);}
+.kpi-item.not-tracking{border-color:var(--red);}
+.kpi-row{padding:10px 14px;display:flex;align-items:flex-start;gap:10px;background:var(--bg2);cursor:pointer;}
+.kpi-row:hover{background:rgba(5,150,105,.03);}
+.kpi-name{font-size:13px;font-weight:700;color:var(--navy);flex:1;}
+.kpi-detail{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4;}
+.kpi-target{font-size:11px;font-weight:600;color:var(--mod);margin-top:2px;}
+.kpi-status-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;flex-shrink:0;margin-top:2px;}
+.kpi-status-badge.tracking{background:var(--mod3);color:var(--mod);}
+.kpi-status-badge.not-tracking{background:var(--red2);color:var(--red);}
+.kpi-status-badge.pending{background:var(--bg2);color:var(--muted);border:1px solid var(--border2);}
+.kpi-controls{display:none;padding:8px 14px;border-top:1px solid var(--border);gap:6px;}
+.kpi-item.open .kpi-controls{display:flex;}
+.kpi-btn{padding:5px 10px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid;font-family:var(--sans);transition:all .15s;background:none;}
+.kpi-btn.btn-track{border-color:var(--mod);color:var(--mod);}
+.kpi-btn.btn-track:hover,.kpi-btn.btn-track.sel{background:var(--mod);color:#fff;}
+.kpi-btn.btn-notrack{border-color:var(--red);color:var(--red);}
+.kpi-btn.btn-notrack:hover,.kpi-btn.btn-notrack.sel{background:var(--red);color:#fff;}
+.kpi-score-bar{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:14px 18px;margin-top:14px;display:flex;align-items:center;gap:16px;}
+.kpi-score-ring{width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--mod) calc(var(--kpipct,0)*1%),var(--border) 0);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .5s;}
+.kpi-ring-inner{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:800;color:var(--navy);}
+.kpi-verdict{flex:1;}
+.kpi-verdict-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.kpi-verdict-sub{font-size:12px;color:var(--muted);line-height:1.5;}
+
+/* PUBLICATION ITEMS */
+.pub-items{display:flex;flex-direction:column;gap:10px;margin:14px 0;}
+.pub-item{border:1.5px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:border-color .2s;}
+.pub-item:hover{border-color:var(--mod);}
+.pub-item.open{border-color:var(--mod);}
+.pub-header{padding:12px 14px;display:flex;align-items:center;gap:10px;background:var(--bg2);}
+.pub-num{width:28px;height:28px;border-radius:50%;background:rgba(5,150,105,.12);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--mod);flex-shrink:0;}
+.pub-item.open .pub-num{background:var(--mod);color:#fff;}
+.pub-title{font-size:13px;font-weight:700;color:var(--navy);}
+.pub-sub{font-size:11px;color:var(--muted);margin-top:1px;}
+.pub-arrow{margin-left:auto;font-size:14px;color:var(--muted);transition:transform .2s;}
+.pub-item.open .pub-arrow{transform:rotate(180deg);}
+.pub-detail{display:none;padding:14px;border-top:1px solid var(--border);}
+.pub-item.open .pub-detail{display:block;animation:fadeUp .2s ease-out;}
+
+/* FUNDING MATRIX */
+.fund-items{display:flex;flex-direction:column;gap:10px;margin:14px 0;}
+.fund-item{border:1.5px solid var(--border);border-radius:var(--r);overflow:hidden;transition:border-color .2s;}
+.fund-item.pursuing{border-color:var(--mod);}
+.fund-item.not-pursuing{border-color:var(--muted);}
+.fund-header{padding:11px 14px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;}
+.fund-header:hover{background:rgba(5,150,105,.03);}
+.fund-icon{font-size:20px;flex-shrink:0;}
+.fund-name{font-size:13px;font-weight:700;color:var(--navy);}
+.fund-range{font-family:var(--mono);font-size:12px;color:var(--mod);font-weight:700;margin-top:2px;}
+.fund-relevance{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4;}
+.fund-controls{display:none;padding:8px 14px;border-top:1px solid var(--border);gap:6px;align-items:center;}
+.fund-item.open .fund-controls{display:flex;}
+.fund-btn{padding:5px 10px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid;font-family:var(--sans);transition:all .15s;background:none;}
+.fund-btn.btn-pursuing{border-color:var(--mod);color:var(--mod);}
+.fund-btn.btn-pursuing:hover,.fund-btn.btn-pursuing.sel{background:var(--mod);color:#fff;}
+.fund-btn.btn-not{border-color:var(--muted);color:var(--muted);}
+.fund-btn.btn-not:hover,.fund-btn.btn-not.sel{background:var(--muted);color:#fff;}
+.fund-score{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:14px 18px;margin-top:12px;}
+
+/* MANDATE TIMELINE */
+.mandate-tl{display:flex;flex-direction:column;gap:0;margin:16px 0;}
+.mandate-item{display:flex;gap:16px;position:relative;padding-bottom:20px;cursor:pointer;}
+.mandate-item:last-child{padding-bottom:0;}
+.mandate-item:not(:last-child)::after{content:'';position:absolute;left:22px;top:50px;width:2px;height:calc(100% - 28px);background:linear-gradient(180deg,var(--mod),rgba(5,150,105,.1));}
+.mandate-badge{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--mod),var(--mod2));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;font-weight:800;flex-shrink:0;text-align:center;line-height:1.1;}
+.mandate-badge .mb-year{font-size:13px;}
+.mandate-content{flex:1;padding-top:5px;}
+.mandate-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.mandate-short{font-size:13px;color:var(--muted);line-height:1.5;}
+.mandate-detail{display:none;margin-top:10px;padding:12px 14px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--border);}
+.mandate-item.open .mandate-detail{display:block;animation:fadeUp .2s ease-out;}
+.mandate-impact{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-top:6px;}
+.impact-high{background:var(--red2);color:var(--red);}
+.impact-med{background:var(--gold3);color:var(--gold);}
+
+/* CHOICE BUTTONS */
+.choice-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.choice-btn{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:14px 18px;cursor:pointer;text-align:left;font-size:14px;font-family:var(--sans);color:var(--ink);transition:all .18s;display:flex;gap:12px;align-items:flex-start;line-height:1.6;}
+.choice-btn:hover:not(:disabled){border-color:var(--mod);background:rgba(5,150,105,.03);}
+.choice-btn:disabled{cursor:default;}
+.choice-btn .opt-letter{width:26px;height:26px;border-radius:50%;background:rgba(11,31,53,.07);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--navy);flex-shrink:0;margin-top:1px;}
+.choice-btn.reveal-correct{border-color:var(--green);background:rgba(4,120,87,.06);}
+.choice-btn.reveal-correct .opt-letter{background:var(--green);color:#fff;}
+.choice-btn.selected-correct{border-color:var(--green);background:rgba(4,120,87,.08);}
+.choice-btn.selected-correct .opt-letter{background:var(--green);color:#fff;}
+.choice-btn.selected-wrong{border-color:var(--red);background:rgba(185,28,28,.05);}
+.choice-btn.selected-wrong .opt-letter{background:var(--red);color:#fff;}
+.choice-btn.dimmed{opacity:.4;}
+.feedback-box{display:none;padding:16px 18px;border-radius:var(--r);margin-top:8px;font-size:14px;line-height:1.7;}
+.feedback-box.correct{background:rgba(4,120,87,.08);border:1px solid rgba(4,120,87,.25);}
+.feedback-box.wrong{background:rgba(185,28,28,.06);border:1px solid rgba(185,28,28,.2);}
+.feedback-box h4{font-size:13px;font-weight:800;margin-bottom:6px;}
+.feedback-box.correct h4{color:var(--green);}
+.feedback-box.wrong h4{color:var(--red);}
+
+/* SCORE RING */
+.score-ring-wrap{display:flex;justify-content:center;margin:24px 0;}
+.score-ring{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--mod) calc(var(--pct)*1%),#e2e8f0 0);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--border);}
+.score-inner{background:#fff;width:90px;height:90px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-inner .num{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--navy);line-height:1;}
+.score-inner .den{font-size:11px;color:var(--muted);}
+
+/* VIGNETTE */
+.vignette{background:linear-gradient(135deg,#1e2d45,#142840);border-radius:var(--r2);padding:24px 28px;color:#fff;margin-bottom:20px;border:1px solid rgba(255,255,255,.06);}
+.vignette-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px;}
+.vignette-title{font-family:var(--serif);font-size:18px;color:#fff;margin-bottom:8px;}
+.vignette-body{font-size:14px;line-height:1.75;color:rgba(255,255,255,.75);}
+.vignette-body strong{color:#fff;}
+
+/* CITE */
+.cite{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:rgba(5,150,105,.15);color:var(--mod);font-size:9px;font-weight:700;cursor:pointer;margin-left:2px;vertical-align:super;transition:background .15s;}
+.cite:hover{background:rgba(5,150,105,.35);}
+.cite-panel{position:fixed;bottom:0;right:0;width:380px;max-height:55vh;background:var(--card);border-radius:var(--r2) var(--r2) 0 0;box-shadow:var(--sh2);border:1px solid var(--border2);border-bottom:none;padding:20px 22px;z-index:500;transform:translateY(100%);transition:transform .3s;overflow-y:auto;}
+.cite-panel.show{transform:translateY(0);}
+.cp-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:18px;cursor:pointer;color:var(--muted);}
+.cp-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;padding-right:24px;}
+.cp-body{font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:6px;}
+.cp-meta{font-size:11px;color:var(--muted);}
+
+/* XREF */
+.xref-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);}
+.xref{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;}
+.xref-platform{background:rgba(11,31,53,.07);color:var(--navy);border:1px solid var(--border2);}
+.xref-workbook{background:var(--mod3);color:var(--mod);border:1px solid rgba(5,150,105,.2);}
+.xref-m2{background:var(--teal3);color:var(--teal);border:1px solid rgba(10,139,127,.2);}
+.xref-m4{background:var(--amber2);color:var(--amber);border:1px solid rgba(217,119,6,.2);}
+
+/* DEBRIEF */
+.debrief-card{background:var(--card);border-radius:var(--r);padding:16px 18px;margin-bottom:10px;border:1px solid var(--border);}
+.debrief-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:5px;}
+.debrief-verdict{font-size:13px;font-weight:700;margin-bottom:5px;}
+.debrief-verdict.ok{color:var(--green);}
+.debrief-verdict.ng{color:var(--red);}
+.debrief-expert{font-size:13px;color:var(--muted);line-height:1.65;}
+
+/* NAV */
+.nav-row{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;align-items:center;}
+.btn{padding:11px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:var(--sans);border:none;transition:all .18s;}
+.btn-primary{background:var(--mod);color:#fff;}
+.btn-primary:hover{background:var(--green);}
+.btn-primary:disabled{opacity:.4;cursor:default;}
+.btn-secondary{background:var(--card);color:var(--navy);border:1.5px solid var(--border2);}
+.btn-secondary:hover{border-color:var(--mod);color:var(--mod);}
+.hr-section{border:none;border-top:1px solid var(--border);margin:24px 0;}
+</style>
+</head>
+<body>
+
+<div class="cite-panel" id="citePanel">
+  <button class="cp-close" onclick="closeCite()">✕</button>
+  <div class="cp-title" id="cpTitle"></div>
+  <div class="cp-body" id="cpBody"></div>
+  <div class="cp-meta" id="cpMeta"></div>
+</div>
+
+<header class="prog-header">
+  <div class="prog-inner">
+    <div class="prog-brand">
+      <div class="prog-icon">M5</div>
+      <div class="prog-title">Sustainability &amp; Future Mandates
+        <span>Aqueduct Executive Training · Module 5 of 5</span>
+      </div>
+    </div>
+    <div class="prog-phase-block">
+      <div class="prog-phase-label">Phase 1 — Foundation</div>
+      <div class="prog-dots" id="p1Dots"></div>
+    </div>
+    <div class="prog-divider"></div>
+    <div class="prog-phase-block" id="phase2Block" style="opacity:.4;">
+      <div class="prog-phase-label">Phase 2 — Application</div>
+      <div class="prog-dots" id="p2Dots"></div>
+    </div>
+    <div class="prog-score-wrap">
+      <div class="prog-phase-pill foundation" id="phasePill">Foundation</div>
+      <div class="prog-score" id="progScore">Score: 0 / 3</div>
+    </div>
+    <nav class="module-nav">
+      <a href="Module1.html" class="mnav-btn">M1</a>
+      <a href="Aqueduct_Module_2_demo.html" class="mnav-btn">M2</a>
+      <a href="Module3.html" class="mnav-btn">M3</a>
+      <a href="Module4.html" class="mnav-btn">M4</a>
+      <a href="index.html" class="mnav-btn">Platform</a>
+    </nav>
+  </div>
+</header>
+
+<div id="sceneContainer">
+
+<!-- F1 — 3-YEAR FINANCIAL TRAJECTORY -->
+<div class="scene-wrap active" id="f1">
+<div class="scene-main">
+  <div class="scene-tag">Foundation 1 of 5 · Financial Trajectory</div>
+  <h1 class="display">The Program Has a<br><em>Maturation Curve</em></h1>
+  <p class="lead">NEMT programs do not reach their full financial potential on Day 1. FFS and TCM benefits are available immediately if the program is well-designed. Coding and CCM contributions grow with documentation maturity and enrollment depth. VBC earn-back typically requires 12–18 months as quality scores reflect a full measurement period. Select each year to see which layers are active and why.</p>
+
+  <div class="traj-selector">
+    <div class="traj-btn active" id="tb1" onclick="selectYear(1)">
+      <div class="tb-year">Year 1</div>
+      <div class="tb-total">$112,800</div>
+      <div class="tb-label">Launch year · Layers 0–3 partial</div>
+    </div>
+    <div class="traj-btn" id="tb2" onclick="selectYear(2)">
+      <div class="tb-year">Year 2</div>
+      <div class="tb-total">$165,923</div>
+      <div class="tb-label">Scale year · All layers active</div>
+    </div>
+    <div class="traj-btn" id="tb3" onclick="selectYear(3)">
+      <div class="tb-year">Year 3</div>
+      <div class="tb-total">$199,000</div>
+      <div class="tb-label">Mature year · Full value realization</div>
+    </div>
+  </div>
+
+  <!-- Year 1 Panel -->
+  <div class="traj-panel active" id="tp1">
+    <div class="layer-bar-wrap" id="bars1"></div>
+    <div class="traj-summary">
+      <div class="traj-sum-item"><div class="traj-sum-val">$112,800</div><div class="traj-sum-label">Total Program Value</div></div>
+      <div class="traj-sum-item"><div class="traj-sum-val">$79,200</div><div class="traj-sum-label">Program Cost</div></div>
+      <div class="traj-sum-item"><div class="traj-sum-val">$33,600</div><div class="traj-sum-label">Net Surplus</div></div>
+      <div class="traj-sum-item"><div class="traj-sum-val">1.42×</div><div class="traj-sum-label">All-in ROI</div></div>
+    </div>
+    <div class="callout callout-gold" style="margin-top:12px;">
+      <div class="c-icon">📋</div>
+      <div class="c-body"><strong>Year 1 maturation note:</strong> CCM is partial because enrollment depth takes 60–90 days to build. VBC earn-back is zero because quality scores require a full measurement year to reflect NEMT-enabled visit completion. TCM reach is 70% because discharge identification and NEMT transport coordination workflows are still being optimized. These are expected characteristics of a well-designed launch — not program failures.</div>
+    </div>
+  </div>
+
+  <!-- Year 2 Panel -->
+  <div class="traj-panel" id="tp2">
+    <div class="layer-bar-wrap" id="bars2"></div>
+    <div class="traj-summary">
+      <div class="traj-sum-item"><div class="traj-sum-val">$165,923</div><div class="traj-sum-label">Total Program Value</div></div>
+      <div class="traj-sum-item"><div class="traj-sum-val">$85,000</div><div class="traj-sum-label">Program Cost (scale)</div></div>
+      <div class="traj-sum-item"><div class="traj-sum-val">$80,923</div><div class="traj-sum-label">Net Surplus</div></div>
+      <div class="traj-sum-item"><div class="traj-sum-val">1.95×</div><div class="traj-sum-label">All-in ROI</div></div>
+    </div>
+    <div class="callout callout-mod" style="margin-top:12px;">
+      <div class="c-icon">📈</div>
+      <div class="c-body"><strong>Year 2 activation note:</strong> Full CCM enrollment from the Day 90 CCM review pipeline. Full Z-code capture from the Day 61–90 coding audit. VBC earn-back enters at 50% credit — quality scores are improving but not yet fully attributable to NEMT at maximum confidence. TCM at full reach following workflow maturation. This is the board anchor year — the year where the financial model's assumptions are either confirmed or revised with full operational data.<span class="cite" onclick="showCite(1)">1</span></div>
+    </div>
+  </div>
+
+  <!-- Year 3 Panel -->
+  <div class="traj-panel" id="tp3">
+    <div class="layer-bar-wrap" id="bars3"></div>
+    <div class="traj-summary">
+      <div class="traj-sum-item"><div class="traj-sum-val">$199,000</div><div class="traj-sum-label">Total Program Value</div></div>
+      <div class="traj-sum-item"><div class="traj-sum-val">$88,000</div><div class="traj-sum-label">Program Cost (mature)</div></div>
+      <div class="traj-sum-item"><div class="traj-sum-val">$111,000</div><div class="traj-sum-label">Net Surplus</div></div>
+      <div class="traj-sum-item"><div class="traj-sum-val">2.26×</div><div class="traj-sum-label">All-in ROI</div></div>
+    </div>
+    <div class="callout callout-mod" style="margin-top:12px;">
+      <div class="c-icon">🎯</div>
+      <div class="c-body"><strong>Year 3 strategic threshold:</strong> At $111,000 net surplus, the program generates enough to fund its own second-cohort expansion — the tipping-point metric the CFO asked about in the Application scenarios. If your Year 3 ACO REACH quality score delta meets the ≥5-point target, this is also the year where a publication submission documenting outcomes is timely and credible. Year 3 data is the foundation for commercial MA payer negotiations and grant applications.<span class="cite" onclick="showCite(2)">2</span></div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-primary" onclick="goF(2)">KPI Architecture →</button>
+  </div>
+</div>
+</div>
+
+<!-- F2 — KPI READINESS BUILDER -->
+<div class="scene-wrap" id="f2">
+<div class="scene-main">
+  <div class="scene-tag">Foundation 2 of 5 · KPI Architecture</div>
+  <h1 class="display">Build Your<br><em>KPI Dashboard</em></h1>
+  <p class="lead">A program without a KPI architecture cannot validate its financial model, cannot support a publication, and cannot present credibly to a commercial MA payer. The nine KPIs below cover four categories: access, clinical outcomes, patient-reported outcomes, and financial/compliance. Mark each as Tracking or Not Tracking to see your dashboard readiness.</p>
+
+  <div id="kpiBuilder">
+    <!-- Access -->
+    <div class="kpi-cat">
+      <div class="kpi-cat-label">Access Metrics</div>
+      <div class="kpi-items">
+        <div class="kpi-item" id="kpi1">
+          <div class="kpi-row" onclick="toggleKPI(1)">
+            <div><div class="kpi-name">No-show rate (transport-attributable)</div><div class="kpi-detail">Monthly · EHR reason-code data · Source: appointment system segmented by no-show reason code</div><div class="kpi-target">Target: Reduce ≥40% vs. baseline by Month 6</div></div>
+            <div class="kpi-status-badge pending" id="kpib1">Pending</div>
+          </div>
+          <div class="kpi-controls" id="kpic1">
+            <button class="kpi-btn btn-track" onclick="setKPI(1,'tracking',this)">✓ Tracking</button>
+            <button class="kpi-btn btn-notrack" onclick="setKPI(1,'not-tracking',this)">✗ Not Tracking</button>
+          </div>
+        </div>
+        <div class="kpi-item" id="kpi2">
+          <div class="kpi-row" onclick="toggleKPI(2)">
+            <div><div class="kpi-name">NEMT utilization rate (rides completed / rides scheduled)</div><div class="kpi-detail">Monthly · Vendor service log · Reflects Opportunity–Physical performance and scheduling effectiveness</div><div class="kpi-target">Target: ≥88%</div></div>
+            <div class="kpi-status-badge pending" id="kpib2">Pending</div>
+          </div>
+          <div class="kpi-controls" id="kpic2">
+            <button class="kpi-btn btn-track" onclick="setKPI(2,'tracking',this)">✓ Tracking</button>
+            <button class="kpi-btn btn-notrack" onclick="setKPI(2,'not-tracking',this)">✗ Not Tracking</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Clinical -->
+    <div class="kpi-cat">
+      <div class="kpi-cat-label">Clinical Outcomes</div>
+      <div class="kpi-items">
+        <div class="kpi-item" id="kpi3">
+          <div class="kpi-row" onclick="toggleKPI(3)">
+            <div><div class="kpi-name">GSD control rate (CCM-enrolled patients)<span class="cite" onclick="showCite(3)">3</span></div><div class="kpi-detail">Quarterly · EHR quality dashboard · Formerly "HbA1c Poor Control" — renamed GSD effective MY 2024. Now accepts CGM-derived GMI.</div><div class="kpi-target">Target: Improvement vs. matched non-enrolled cohort</div></div>
+            <div class="kpi-status-badge pending" id="kpib3">Pending</div>
+          </div>
+          <div class="kpi-controls" id="kpic3">
+            <button class="kpi-btn btn-track" onclick="setKPI(3,'tracking',this)">✓ Tracking</button>
+            <button class="kpi-btn btn-notrack" onclick="setKPI(3,'not-tracking',this)">✗ Not Tracking</button>
+          </div>
+        </div>
+        <div class="kpi-item" id="kpi4">
+          <div class="kpi-row" onclick="toggleKPI(4)">
+            <div><div class="kpi-name">30-day readmission rate (TCM-completed episodes)<span class="cite" onclick="showCite(4)">4</span></div><div class="kpi-detail">Quarterly · Claims data · Compare TCM-completed vs. eligible patients who did not receive TCM transport</div><div class="kpi-target">Target: ≤15% for TCM-completed episodes</div></div>
+            <div class="kpi-status-badge pending" id="kpib4">Pending</div>
+          </div>
+          <div class="kpi-controls" id="kpic4">
+            <button class="kpi-btn btn-track" onclick="setKPI(4,'tracking',this)">✓ Tracking</button>
+            <button class="kpi-btn btn-notrack" onclick="setKPI(4,'not-tracking',this)">✗ Not Tracking</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- PRO -->
+    <div class="kpi-cat">
+      <div class="kpi-cat-label">Patient-Reported Outcomes (PROs)</div>
+      <div class="kpi-items">
+        <div class="kpi-item" id="kpi5">
+          <div class="kpi-row" onclick="toggleKPI(5)">
+            <div><div class="kpi-name">Patient-reported ease of access (1–10 scale)</div><div class="kpi-detail">Post-ride · Automated SMS survey · Sent within 2 hours of return drop-off; 3 questions max for response rate</div><div class="kpi-target">Target: Mean ≥ 8.0</div></div>
+            <div class="kpi-status-badge pending" id="kpib5">Pending</div>
+          </div>
+          <div class="kpi-controls" id="kpic5">
+            <button class="kpi-btn btn-track" onclick="setKPI(5,'tracking',this)">✓ Tracking</button>
+            <button class="kpi-btn btn-notrack" onclick="setKPI(5,'not-tracking',this)">✗ Not Tracking</button>
+          </div>
+        </div>
+        <div class="kpi-item" id="kpi6">
+          <div class="kpi-row" onclick="toggleKPI(6)">
+            <div><div class="kpi-name">Patient-reported confidence in keeping future appointments</div><div class="kpi-detail">Monthly · Phone survey or secure portal · Enrolled cohort only; captures Motivation–Reflective trajectory over time</div><div class="kpi-target">Target: ≥70% reporting "very confident"</div></div>
+            <div class="kpi-status-badge pending" id="kpib6">Pending</div>
+          </div>
+          <div class="kpi-controls" id="kpic6">
+            <button class="kpi-btn btn-track" onclick="setKPI(6,'tracking',this)">✓ Tracking</button>
+            <button class="kpi-btn btn-notrack" onclick="setKPI(6,'not-tracking',this)">✗ Not Tracking</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Financial & Compliance -->
+    <div class="kpi-cat">
+      <div class="kpi-cat-label">Financial &amp; Compliance</div>
+      <div class="kpi-items">
+        <div class="kpi-item" id="kpi7">
+          <div class="kpi-row" onclick="toggleKPI(7)">
+            <div><div class="kpi-name">Net annual benefit vs. projection</div><div class="kpi-detail">Monthly · Finance + ROI model · Compare actual Layer 0–4 net to base case projections; flag variance &gt;20%</div><div class="kpi-target">Target: Within 20% of base case projection</div></div>
+            <div class="kpi-status-badge pending" id="kpib7">Pending</div>
+          </div>
+          <div class="kpi-controls" id="kpic7">
+            <button class="kpi-btn btn-track" onclick="setKPI(7,'tracking',this)">✓ Tracking</button>
+            <button class="kpi-btn btn-notrack" onclick="setKPI(7,'not-tracking',this)">✗ Not Tracking</button>
+          </div>
+        </div>
+        <div class="kpi-item" id="kpi8">
+          <div class="kpi-row" onclick="toggleKPI(8)">
+            <div><div class="kpi-name">CCM/TCM documentation completeness (10% audit sample)</div><div class="kpi-detail">Monthly · EHR audit · FCA compliance — every billed episode must have verifiable time, non-duplication, and clinical staff attestation</div><div class="kpi-target">Target: 100% compliant in audited sample</div></div>
+            <div class="kpi-status-badge pending" id="kpib8">Pending</div>
+          </div>
+          <div class="kpi-controls" id="kpic8">
+            <button class="kpi-btn btn-track" onclick="setKPI(8,'tracking',this)">✓ Tracking</button>
+            <button class="kpi-btn btn-notrack" onclick="setKPI(8,'not-tracking',this)">✗ Not Tracking</button>
+          </div>
+        </div>
+        <div class="kpi-item" id="kpi9">
+          <div class="kpi-row" onclick="toggleKPI(9)">
+            <div><div class="kpi-name">ACO REACH GSD/CBP quality score delta<span class="cite" onclick="showCite(3)">3</span></div><div class="kpi-detail">Annual · CMS quality report · Measures the NEMT program's contribution to value-based care performance; required for Layer 4 VBC earn-back claim</div><div class="kpi-target">Target: ≥5-point improvement year-over-year</div></div>
+            <div class="kpi-status-badge pending" id="kpib9">Pending</div>
+          </div>
+          <div class="kpi-controls" id="kpic9">
+            <button class="kpi-btn btn-track" onclick="setKPI(9,'tracking',this)">✓ Tracking</button>
+            <button class="kpi-btn btn-notrack" onclick="setKPI(9,'not-tracking',this)">✗ Not Tracking</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-score-bar" id="kpiScoreBar">
+    <div class="kpi-score-ring" style="--kpipct:0;" id="kpiRing">
+      <div class="kpi-ring-inner" id="kpiScoreNum">0/9</div>
+    </div>
+    <div class="kpi-verdict">
+      <div class="kpi-verdict-title" id="kpiVTitle">Mark each KPI as Tracking or Not Tracking to see your dashboard readiness</div>
+      <div class="kpi-verdict-sub" id="kpiVSub">All 9 KPIs must be tracked before the program can support a publication submission, a commercial MA payer negotiation, or a grant application with outcome data.</div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="goF(1)">← Back</button>
+    <button class="btn btn-primary" onclick="goF(3)">Publication Framework →</button>
+  </div>
+</div>
+</div>
+
+<!-- F3 — PUBLICATION PLANNING -->
+<div class="scene-wrap" id="f3">
+<div class="scene-main">
+  <div class="scene-tag">Foundation 3 of 5 · Publication Planning</div>
+  <h1 class="display">Publication Builds<br><em>Credibility That Scales</em></h1>
+  <p class="lead">A well-designed NEMT program generates real-world evidence that is publishable in peer-reviewed journals. Publication serves two strategic functions: it establishes clinical credibility for program expansion and funding applications, and it creates a documented record that changes the conversation with commercial payers from "prove it works" to "here is where we published." Click each element to see the specification.<span class="cite" onclick="showCite(5)">5</span></p>
+
+  <div class="pub-items">
+    <div class="pub-item" id="pub1">
+      <div class="pub-header" onclick="togglePub(1)">
+        <div class="pub-num">1</div>
+        <div><div class="pub-title">IRB Pathway — Start at Program Launch, Not at 12 Months</div><div class="pub-sub">Quality improvement / program evaluation pathway · IRB exemption likely</div></div>
+        <div class="pub-arrow">▼</div>
+      </div>
+      <div class="pub-detail">
+        <p class="body-text" style="margin-bottom:10px;">The IRB pathway for a retrospective cohort study of program outcomes is most commonly a quality improvement or program evaluation exemption — but this determination must be made by your institutional IRB at the time of program design, not after data collection has begun. If you apply for IRB review at Month 12, the retrospective data may be unusable because it was collected without prospective IRB acknowledgment.</p>
+        <div class="callout callout-gold" style="margin:8px 0 0;">
+          <div class="c-icon">⚠️</div>
+          <div class="c-body"><strong>Action required at Day 90:</strong> Submit the IRB application during the Sustain Phase — not when you have data to analyze. This is the most common publication planning error in quality improvement programs. The application takes 2–4 weeks; submitting at Day 90 clears the pathway before data is needed.</div>
+        </div>
+      </div>
+    </div>
+    <div class="pub-item" id="pub2">
+      <div class="pub-header" onclick="togglePub(2)">
+        <div class="pub-num">2</div>
+        <div><div class="pub-title">Study Design — Retrospective Cohort with Propensity-Matched Controls</div><div class="pub-sub">NEMT-enrolled vs. propensity-matched controls · Primary outcome: no-show rate reduction</div></div>
+        <div class="pub-arrow">▼</div>
+      </div>
+      <div class="pub-detail">
+        <p class="body-text" style="margin-bottom:10px;">The strongest publishable design for a single-site NEMT program is a retrospective cohort comparing NEMT-enrolled patients to propensity-matched controls — matched on age, payer, diagnosis, baseline no-show rate, and LMI status. This design controls for selection bias (enrolled patients may be more motivated) and produces a cleaner causal estimate than a simple pre-post comparison.</p>
+        <p class="body-text"><strong>Primary outcome (12-month paper):</strong> Transportation-attributable no-show rate reduction with 95% confidence interval and p-value. <strong>Secondary outcomes (24-month paper):</strong> TCM completion rate, 30-day readmission reduction, GSD/ACO REACH quality score delta.<span class="cite" onclick="showCite(6)">6</span></p>
+      </div>
+    </div>
+    <div class="pub-item" id="pub3">
+      <div class="pub-header" onclick="togglePub(3)">
+        <div class="pub-num">3</div>
+        <div><div class="pub-title">Target Journals and Venues</div><div class="pub-sub">JAMA Network Open · AJPH · Health Affairs · J General Internal Medicine</div></div>
+        <div class="pub-arrow">▼</div>
+      </div>
+      <div class="pub-detail">
+        <p class="body-text" style="margin-bottom:10px;"><strong>JAMA Network Open</strong> is the highest-impact open-access option for health services research — published the most-cited NEMT evidence (Chaiyachati 2018) and actively publishes SDOH intervention studies.<span class="cite" onclick="showCite(7)">7</span> <strong>Health Affairs</strong> is the strongest option if the paper has policy implications — it reaches payers, policymakers, and CMS. <strong>AJPH</strong> is appropriate if the LMI and community benefit angle is the primary contribution. <strong>Journal of General Internal Medicine</strong> is appropriate if the CCM/TCM clinical pathway is the primary contribution.</p>
+        <p class="body-text"><strong>Conference targets for Year 2:</strong> Submit abstract to NACHC Annual Conference (FQHC-focused), AHA Annual Membership Meeting (health system leadership), or SHSMD Connections (strategy and community health). A conference presentation in Year 2 precedes the full paper and begins building the program's external reputation.</p>
+      </div>
+    </div>
+    <div class="pub-item" id="pub4">
+      <div class="pub-header" onclick="togglePub(4)">
+        <div class="pub-num">4</div>
+        <div><div class="pub-title">Authorship Structure — Define at Program Design</div><div class="pub-sub">CMO / Medical Director (lead) · Program Director (second) · Compliance Officer (third)</div></div>
+        <div class="pub-arrow">▼</div>
+      </div>
+      <div class="pub-detail">
+        <p class="body-text" style="margin-bottom:10px;">Authorship disputes are the most common reason quality improvement publications are delayed or abandoned. Defining authorship roles at program design — not when a paper is being written — and documenting each person's contribution in real time (meeting notes, draft contributions, data analysis) is the only way to ensure the paper can be submitted when the data is ready.</p>
+        <p class="body-text"><strong>CMO / Medical Director (lead):</strong> Provides clinical framing and institutional credibility. <strong>Program Director (second):</strong> Primary data analyst and operational context author. <strong>Compliance Officer (third):</strong> Regulatory and AKS sections — increasingly expected in SDOH intervention publications. Consider a community partner co-author (county health department, bank) for cross-sector legitimacy.</p>
+      </div>
+    </div>
+    <div class="pub-item" id="pub5">
+      <div class="pub-header" onclick="togglePub(5)">
+        <div class="pub-num">5</div>
+        <div><div class="pub-title">Policy Translation — CMS Innovation Center and Conference Submissions</div><div class="pub-sub">CMMI Innovation Advisor · State Medicaid engagement · SHSMD / AHA presentations</div></div>
+        <div class="pub-arrow">▼</div>
+      </div>
+      <div class="pub-detail">
+        <p class="body-text" style="margin-bottom:10px;">A peer-reviewed publication unlocks policy translation opportunities that a program description cannot. Submit a policy brief to the CMS Innovation Center (CMMI) concurrent with or immediately after submission of the primary paper — CMMI actively seeks real-world evidence from community health programs operating within ACO and value-based payment models. A brief documenting your program's design, data, and outcomes is the first step toward CMMI model participation or an Innovation Advisor relationship.</p>
+        <p class="body-text"><strong>State Medicaid engagement:</strong> Share the publication with your state Medicaid director and any relevant MCO contract managers. A peer-reviewed paper changes the nature of the Medicaid conversation from regulatory compliance to evidence-based program advocacy — which strengthens your position if prior authorization regulations are proposed.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="goF(2)">← Back</button>
+    <button class="btn btn-primary" onclick="goF(4)">Funding Opportunity Matrix →</button>
+  </div>
+</div>
+</div>
+
+<!-- F4 — FUNDING OPPORTUNITY MATRIX -->
+<div class="scene-wrap" id="f4">
+<div class="scene-main">
+  <div class="scene-tag">Foundation 4 of 5 · Funding Opportunities</div>
+  <h1 class="display">Seven Funding Sources.<br><em>Your Program Qualifies for All of Them.</em></h1>
+  <p class="lead">A mature NEMT program with documented outcomes qualifies for multiple concurrent funding streams — not just the initial bank CRA contribution. The seven sources below span federal grants, foundation grants, commercial payer agreements, and state Medicaid arrangements. Mark each as Pursuing or Not Currently Pursuing to build your funding pipeline estimate.</p>
+
+  <div class="fund-items" id="fundItems">
+    <div class="fund-item" id="fi1">
+      <div class="fund-header" onclick="toggleFund(1)">
+        <div class="fund-icon">🏛️</div>
+        <div style="flex:1;">
+          <div class="fund-name">CMS Innovation Models (CMMI)<span class="cite" onclick="showCite(8)">8</span></div>
+          <div class="fund-range">$1M–$50M+ (model participation)</div>
+          <div class="fund-relevance">ACO REACH, AHEAD Model, CHART Model — all support SDOH/transportation interventions · Rolling / annual NOFA</div>
+        </div>
+        <div style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--blue2);color:var(--blue);flex-shrink:0;">Federal</div>
+      </div>
+      <div class="fund-controls" id="fc1">
+        <button class="fund-btn btn-pursuing" onclick="setFund(1,'pursuing',this)">✓ Pursuing</button>
+        <button class="fund-btn btn-not" onclick="setFund(1,'not',this)">Not Currently</button>
+        <span style="font-size:11px;color:var(--muted);margin-left:8px;">Application window: Rolling NOFA; pre-application meeting recommended</span>
+      </div>
+    </div>
+    <div class="fund-item" id="fi2">
+      <div class="fund-header" onclick="toggleFund(2)">
+        <div class="fund-icon">🏥</div>
+        <div style="flex:1;">
+          <div class="fund-name">HRSA Health Center Program (Section 330)<span class="cite" onclick="showCite(9)">9</span></div>
+          <div class="fund-range">$150K–$1M+ per year</div>
+          <div class="fund-relevance">Supports access expansion including transportation for FQHC-affiliated programs · Annual cycle; requires FQHC designation or partnership</div>
+        </div>
+        <div style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--blue2);color:var(--blue);flex-shrink:0;">Federal</div>
+      </div>
+      <div class="fund-controls" id="fc2">
+        <button class="fund-btn btn-pursuing" onclick="setFund(2,'pursuing',this)">✓ Pursuing</button>
+        <button class="fund-btn btn-not" onclick="setFund(2,'not',this)">Not Currently</button>
+        <span style="font-size:11px;color:var(--muted);margin-left:8px;">Requires FQHC partnership or designation; letter of intent typically due 30–60 days before application</span>
+      </div>
+    </div>
+    <div class="fund-item" id="fi3">
+      <div class="fund-header" onclick="toggleFund(3)">
+        <div class="fund-icon">🏦</div>
+        <div style="flex:1;">
+          <div class="fund-name">Community Bank CRA Contributions (Expanded)</div>
+          <div class="fund-range">$25K–$500K per bank</div>
+          <div class="fund-relevance">CRA Activity classification — expand to additional banks in assessment area beyond the founding institution · Annual CRA exam cycle</div>
+        </div>
+        <div style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--mod3);color:var(--mod);flex-shrink:0;">Private</div>
+      </div>
+      <div class="fund-controls" id="fc3">
+        <button class="fund-btn btn-pursuing" onclick="setFund(3,'pursuing',this)">✓ Pursuing</button>
+        <button class="fund-btn btn-not" onclick="setFund(3,'not',this)">Not Currently</button>
+        <span style="font-size:11px;color:var(--muted);margin-left:8px;">Use the Aqueduct platform's Bank/CRA entry path to identify additional qualifying institutions in the assessment area</span>
+      </div>
+    </div>
+    <div class="fund-item" id="fi4">
+      <div class="fund-header" onclick="toggleFund(4)">
+        <div class="fund-icon">💛</div>
+        <div style="flex:1;">
+          <div class="fund-name">Robert Wood Johnson Foundation</div>
+          <div class="fund-range">$100K–$5M</div>
+          <div class="fund-relevance">Health equity, SDOH, transportation and access grants · Program-specific RFPs; Letters of Inquiry preferred first contact</div>
+        </div>
+        <div style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--mod3);color:var(--mod);flex-shrink:0;">Foundation</div>
+      </div>
+      <div class="fund-controls" id="fc4">
+        <button class="fund-btn btn-pursuing" onclick="setFund(4,'pursuing',this)">✓ Pursuing</button>
+        <button class="fund-btn btn-not" onclick="setFund(4,'not',this)">Not Currently</button>
+        <span style="font-size:11px;color:var(--muted);margin-left:8px;">RWJF LOI: 2 pages, submitted to relevant program officer; peer-reviewed publication strengthens LOI significantly</span>
+      </div>
+    </div>
+    <div class="fund-item" id="fi5">
+      <div class="fund-header" onclick="toggleFund(5)">
+        <div class="fund-icon">🏗️</div>
+        <div style="flex:1;">
+          <div class="fund-name">Kresge Foundation</div>
+          <div class="fund-range">$250K–$3M</div>
+          <div class="fund-relevance">Health and place; transportation as community health investment · Program-specific RFPs; relationship-building with program officers recommended before formal application</div>
+        </div>
+        <div style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--mod3);color:var(--mod);flex-shrink:0;">Foundation</div>
+      </div>
+      <div class="fund-controls" id="fc5">
+        <button class="fund-btn btn-pursuing" onclick="setFund(5,'pursuing',this)">✓ Pursuing</button>
+        <button class="fund-btn btn-not" onclick="setFund(5,'not',this)">Not Currently</button>
+        <span style="font-size:11px;color:var(--muted);margin-left:8px;">Kresge's Health and Human Services program is a natural fit for NEMT programs with documented LMI and community benefit outcomes</span>
+      </div>
+    </div>
+    <div class="fund-item" id="fi6">
+      <div class="fund-header" onclick="toggleFund(6)">
+        <div class="fund-icon">🏥</div>
+        <div style="flex:1;">
+          <div class="fund-name">State Medicaid NEMT Carve-Out / MCO Partnership</div>
+          <div class="fund-range">Varies by state</div>
+          <div class="fund-relevance">Some states fund NEMT directly through Medicaid MCO contracts · State budget cycle; MCO contract renewal window is the opportunity</div>
+        </div>
+        <div style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--purple2);color:var(--purple);flex-shrink:0;">State</div>
+      </div>
+      <div class="fund-controls" id="fc6">
+        <button class="fund-btn btn-pursuing" onclick="setFund(6,'pursuing',this)">✓ Pursuing</button>
+        <button class="fund-btn btn-not" onclick="setFund(6,'not',this)">Not Currently</button>
+        <span style="font-size:11px;color:var(--muted);margin-left:8px;">Align with MCO contract renewal cycle; documented outcomes and SMD 23-006 compliance are the strongest negotiating assets</span>
+      </div>
+    </div>
+    <div class="fund-item" id="fi7">
+      <div class="fund-header" onclick="toggleFund(7)">
+        <div class="fund-icon">💼</div>
+        <div style="flex:1;">
+          <div class="fund-name">Commercial MA Payer — Supplemental Benefit Agreement</div>
+          <div class="fund-range">$50K–$500K+ per payer</div>
+          <div class="fund-relevance">NEMT as supplemental benefit in Medicare Advantage · Annual contract negotiation; 24% of individual MA plans offered NEMT as supplemental benefit as of 2026</div>
+        </div>
+        <div style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--gold3);color:var(--gold);flex-shrink:0;">Commercial</div>
+      </div>
+      <div class="fund-controls" id="fc7">
+        <button class="fund-btn btn-pursuing" onclick="setFund(7,'pursuing',this)">✓ Pursuing</button>
+        <button class="fund-btn btn-not" onclick="setFund(7,'not',this)">Not Currently</button>
+        <span style="font-size:11px;color:var(--muted);margin-left:8px;">Requires 2 years of outcomes data minimum; begin relationship-building in Year 1 for a Year 3 contract negotiation</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="fund-score card" id="fundScore" style="margin-top:14px;">
+    <div class="section-label" style="margin-bottom:8px;">Funding pipeline summary</div>
+    <div id="fundSummaryText" style="font-size:13px;color:var(--muted);">Mark sources as Pursuing to see your estimated annual funding pipeline.</div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="goF(3)">← Back</button>
+    <button class="btn btn-primary" onclick="goF(5)">Future Mandate Horizon →</button>
+  </div>
+</div>
+</div>
+
+<!-- F5 — FUTURE MANDATE HORIZON -->
+<div class="scene-wrap" id="f5">
+<div class="scene-main">
+  <div class="scene-tag">Foundation 5 of 5 · Future Mandates</div>
+  <h1 class="display">Three Mandates That Make<br><em>NEMT Standard of Care</em></h1>
+  <p class="lead">Three federal and state-level developments will make NEMT programs standard of care for LMI-serving health systems within five years. Each creates a compliance obligation that transforms NEMT from a strategic option into a required capability. Click each mandate to see the financial consequence of being unprepared.</p>
+
+  <div class="mandate-tl">
+    <div class="mandate-item" id="mt1" onclick="toggleMandate(1)">
+      <div class="mandate-badge"><span class="mb-year">2026</span><span>Now</span></div>
+      <div class="mandate-content">
+        <div class="mandate-title">TJC NPG Goal 4 EP2 — Transportation Screening Obligation</div>
+        <div class="mandate-short">National Performance Goal 4, Element of Performance 2 (effective January 1, 2026). Requires hospitals to screen patients for transportation as a health-related social need AND link them to a referral resource.<span class="cite" onclick="showCite(10)">10</span></div>
+        <div class="mandate-detail">
+          <p class="body-text" style="margin-bottom:8px;"><strong>What changed:</strong> Prior to 2026, transportation screening was best practice. From January 1, 2026, it is an accreditation requirement. A hospital that screens for transportation barriers but has no NEMT referral resource satisfies the identification element but fails the linkage element — creating a distinct accreditation finding.</p>
+          <p class="body-text" style="margin-bottom:8px;"><strong>If unprepared:</strong> A TJC survey finding under NPG Goal 4 EP2 generates a Required Improvement (RI) designation that must be resolved within 45–60 days. An RI on a patient safety goal is among the highest-visibility findings in accreditation review and is reportable to the board's Quality and Patient Safety Committee.</p>
+          <p class="body-text"><strong>If prepared:</strong> NEMT enrollment documentation in the EHR SDOH field simultaneously satisfies the NPG Goal 4 EP2 referral linkage requirement — one workflow, two compliance obligations met.</p>
+          <div class="mandate-impact impact-high">HIGH IMPACT — Active now</div>
+        </div>
+      </div>
+    </div>
+    <div class="mandate-item" id="mt2" onclick="toggleMandate(2)">
+      <div class="mandate-badge"><span class="mb-year">2026</span><span>–2027</span></div>
+      <div class="mandate-content">
+        <div class="mandate-title">ACO REACH Quality Withhold and SDOH Documentation Requirements</div>
+        <div class="mandate-short">CMS has progressively expanded Z-code documentation requirements and tied SDOH data to quality program eligibility. ACO REACH PY2026 quality withhold is 5% of benchmark revenue.<span class="cite" onclick="showCite(11)">11</span></div>
+        <div class="mandate-detail">
+          <p class="body-text" style="margin-bottom:8px;"><strong>What's at stake:</strong> For a median ACO, 5% of benchmark revenue at risk exceeds $200,000/year. The TFU (Timely Follow-Up) measure — the most directly NEMT-sensitive ACO REACH quality measure — rewards outpatient follow-up visits within a condition-specific window after discharge. Without NEMT, post-discharge follow-up rates in LMI populations fall below this threshold. NEMT directly enables the TCM face-to-face visit that satisfies TFU.</p>
+          <p class="body-text" style="margin-bottom:8px;"><strong>If unprepared:</strong> Programs without systematic Z-code documentation face diminishing access to ACO and value-based payment models as CMS increases SDOH documentation requirements as a condition of participation in advanced payment models.</p>
+          <p class="body-text"><strong>If prepared:</strong> Z75.3 documentation at NEMT-enabled encounters directly supports ACO REACH SDOH data requirements, improving quality score performance and protecting the 5% withhold. The Layer 4 VBC earn-back in the Module 2 financial model is the financial expression of this mandate.</p>
+          <div class="mandate-impact impact-high">HIGH IMPACT — PY2026 active</div>
+        </div>
+      </div>
+    </div>
+    <div class="mandate-item" id="mt3" onclick="toggleMandate(3)">
+      <div class="mandate-badge"><span class="mb-year">2027</span><span>Deadline</span></div>
+      <div class="mandate-content">
+        <div class="mandate-title">IRS Schedule H CHNA Cycle — The 2027 Implementation Deadline</div>
+        <div class="mandate-short">The 3-year CHNA cycle means programs identified in 2023–2026 CHNAs must show measurable implementation by 2027. IRS auditing 35 nonprofit hospitals in 2024–2025.<span class="cite" onclick="showCite(12)">12</span></div>
+        <div class="mandate-detail">
+          <p class="body-text" style="margin-bottom:8px;"><strong>What changed:</strong> The IRS announced audits of 35 nonprofit hospitals in June 2024, specifically examining community benefit compliance. The May 2025 TIGTA report recommended Congress clarify the community benefit standard — signaling that legislative change is possible. Health systems that have identified transportation as a CHNA priority but have not implemented a documented NEMT program face increasing IRS scrutiny on Schedule H Part I community benefit claims.</p>
+          <p class="body-text" style="margin-bottom:8px;"><strong>If unprepared by 2027:</strong> CHNA transportation identification without documented implementation may result in reclassification from Schedule H Part I (CHIS — counts toward community benefit) to Part II (Community Building — does not count). For a hospital reporting $5 million in community benefit, the loss of NEMT as a qualifying activity could reduce the Schedule H community benefit total by $79,200–$99,000/year.</p>
+          <p class="body-text"><strong>If prepared:</strong> The five-link CHNA documentation chain from Module 1 — CHNA identification → implementation strategy → operational tracking → outcomes measurement → Schedule H reporting — is the complete defense against an IRS examiner challenging the community benefit classification.</p>
+          <div class="mandate-impact impact-med">MEDIUM-HIGH IMPACT — 2027 deadline</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-navy" style="margin-top:20px;">
+    <div class="c-icon">📈</div>
+    <div class="c-body"><strong>The strategic framing for the board:</strong> These three mandates mean that the cost of NOT having an NEMT program is increasing faster than the cost of running one. By 2027, a health system without an NEMT program that has been identified in its CHNA will face accreditation findings, ACO quality penalties, and IRS scrutiny simultaneously. The program is no longer a mission-aligned strategic option — it is a compliance-required operational capability with a documented positive financial return.</div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="goF(4)">← Back</button>
+    <button class="btn btn-primary" onclick="enterSim()">Begin Application Scenarios →</button>
+  </div>
+</div>
+</div>
+
+<!-- S1 — CFO REINVESTMENT QUESTION -->
+<div class="scene-wrap" id="s1">
+<div class="scene-main">
+  <div class="scene-tag">Application 1 of 3 · Strategic Planning</div>
+  <h1 class="display">The CFO's<br><em>Reinvestment Question</em></h1>
+  <p class="lead">You are presenting Year 3 financial performance to the board finance committee. The program generated $199,000 in total value against $88,000 in program cost — a $111,000 net surplus. The CFO asks the question that determines the program's strategic trajectory.</p>
+
+  <div class="card card-navy" style="margin-bottom:20px;">
+    <div class="pill pill-mod" style="margin-bottom:12px;">Year 3 Financial Performance — Board Finance Committee</div>
+    <div class="kpi-grid">
+      <div class="kpi" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);">
+        <div class="k-label" style="color:rgba(255,255,255,.5);">Total Program Value</div>
+        <div class="k-val" style="color:#fff;">$199,000</div>
+        <div class="k-hint" style="color:rgba(255,255,255,.4);">All four layers active · 2.26× ROI</div>
+      </div>
+      <div class="kpi" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);">
+        <div class="k-label" style="color:rgba(255,255,255,.5);">Program Cost</div>
+        <div class="k-val" style="color:#fff;">$88,000</div>
+        <div class="k-hint" style="color:rgba(255,255,255,.4);">Mature year cost basis</div>
+      </div>
+      <div class="kpi" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);">
+        <div class="k-label" style="color:rgba(255,255,255,.5);">Net Surplus</div>
+        <div class="k-val" style="color:#a7f3d0;">$111,000</div>
+        <div class="k-hint" style="color:rgba(255,255,255,.4);">Year 3 tipping point</div>
+      </div>
+      <div class="kpi" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);">
+        <div class="k-label" style="color:rgba(255,255,255,.5);">ACO Quality Delta</div>
+        <div class="k-val" style="color:#fff;">+6 pts</div>
+        <div class="k-hint" style="color:rgba(255,255,255,.4);">Above the ≥5-point target</div>
+      </div>
+    </div>
+    <p style="font-size:15px;font-weight:600;color:#fff;font-style:italic;margin-top:14px;">"If we achieve the full $199,000 Year 3 value, do we reinvest the surplus to scale the program, or return it to the operating budget? What's the tipping-point metric that determines the answer?"</p>
+  </div>
+
+  <div class="choice-grid" id="q1choices">
+    <button class="choice-btn" onclick="answer(1,'a')"><span class="opt-letter">A</span>Return the surplus to the operating budget. The program has demonstrated financial sustainability and the surplus belongs to the general operating fund. Reinvestment should be evaluated as a new capital request in the next budget cycle.</button>
+    <button class="choice-btn" onclick="answer(1,'b')"><span class="opt-letter">B</span>The tipping-point metric is the actual mitigation rate vs. the 50% base case assumption. If the Year 3 actual mitigation rate confirms or exceeds 50%, the financial model is validated and the surplus should be reinvested to add a second patient cohort — because the same behavioral design, vendor infrastructure, and EHR integration will generate proportional additional Layer 0–4 value at a marginal program cost significantly below the first cohort's cost-per-patient. If the mitigation rate is below 45%, return the surplus and address the behavioral gap before scaling.</button>
+    <button class="choice-btn" onclick="answer(1,'c')"><span class="opt-letter">C</span>Reinvest the full $111,000 surplus to scale the program regardless of which metric is at the tipping point — the three future mandates (TJC NPG Goal 4, ACO REACH, IRS Schedule H) mean that NEMT will be required for all LMI-serving patients within three years, so scaling ahead of the mandate is strategically optimal.</button>
+    <button class="choice-btn" onclick="answer(1,'d')"><span class="opt-letter">D</span>The tipping-point metric is the ACO REACH quality score delta. If the delta has reached ≥5 points, the Layer 4 VBC earn-back is validated and the surplus should be used to negotiate an expanded at-risk pool with the ACO, increasing the VBC earn-back potential before adding enrollment volume.</button>
+  </div>
+  <div class="feedback-box" id="q1fb"></div>
+
+  <div class="xref-row">
+    <span class="xref xref-workbook">Workbook: M5.1 — 3-Year Financial Trajectory · M5.2 — KPI Architecture</span>
+    <span class="xref xref-m2">Module 2: Mitigation rate sensitivity — the validation metric that determines reinvestment</span>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="goF(5)">← Back to Foundation</button>
+    <button class="btn btn-primary" id="q1next" disabled onclick="go(2)">Next Scenario →</button>
+  </div>
+</div>
+</div>
+
+<!-- S2 — COMMERCIAL MA PAYER NEGOTIATION -->
+<div class="scene-wrap" id="s2">
+<div class="scene-main">
+  <div class="scene-tag">Application 2 of 3 · Commercial Payer Strategy</div>
+  <h1 class="display">The Commercial MA<br><em>Payer Approach</em></h1>
+  <p class="lead">It is Year 3. A commercial Medicare Advantage payer with 2,400 members in your service area approaches you about including NEMT as a supplemental benefit in their 2027 contract. You have two years of outcomes data. Which response presents the strongest data package and financial structure?</p>
+
+  <div class="vignette">
+    <div class="vignette-label">Commercial Payer Scenario</div>
+    <div class="vignette-title">Medicare Advantage Supplemental Benefit — 2027 Contract Negotiation</div>
+    <div class="vignette-body">The payer's medical director asks: "What data from your first two years would you present to support adding NEMT as a supplemental benefit for our members? And what financial structure would you propose — are you asking us to pay per-ride, per-member-per-month, or some other arrangement?"</div>
+  </div>
+
+  <div class="choice-grid" id="q2choices">
+    <button class="choice-btn" onclick="answer(2,'a')"><span class="opt-letter">A</span>"We would present our trip volume (2,400 completed trips in two years) and patient satisfaction scores (NPS 8.6). For financial structure, we would propose a per-ride fee of $60, matching our current vendor contract rate."</button>
+    <button class="choice-btn" onclick="answer(2,'b')"><span class="opt-letter">B</span>"We would present three data categories. Clinical outcomes: 38% reduction in transportation-attributable no-shows (vs. the 37% pooled OR in the Shekelle 2022 meta-analysis), GSD improvement of 0.8 percentage points in NEMT-enrolled patients vs. matched controls, and 30-day readmission rate of 12.4% for TCM-completed episodes vs. 18.1% in non-NEMT-comparable discharges. Financial: $165,923 in Year 2 value against $85,000 program cost, with a documented Layer 3 TCM mechanism that directly produces the readmission reduction your Stars rating measures. For financial structure: a per-member-per-month capitated payment — not per-ride — because it aligns our incentives with your quality performance goals and allows us to manage total utilization efficiently. We propose $3.50 PMPM for your qualifying members, giving you a defined cost basis while sharing the financial risk of utilization."</button>
+    <button class="choice-btn" onclick="answer(2,'c')"><span class="opt-letter">C</span>"We would present our full financial model showing $199,000 in Year 3 value and a 2.26× ROI. For financial structure, we would propose a shared savings arrangement — you pay our program cost ($88,000/year for your member cohort) and we share 30% of any reduction in your members' total cost of care."</button>
+    <button class="choice-btn" onclick="answer(2,'d')"><span class="opt-letter">D</span>"We would present the three published studies supporting NEMT efficacy, including Shekelle 2022 and Chaiyachati 2018, along with our IRB-approved study design for our 12-month outcomes paper. For financial structure, we would propose a grant from your community benefit fund rather than a contract, since NEMT is a community health investment rather than a clinical service."</button>
+  </div>
+  <div class="feedback-box" id="q2fb"></div>
+
+  <div class="xref-row">
+    <span class="xref xref-workbook">Workbook: M5.2 — KPI Architecture · M5.4 — Funding Opportunity Matrix</span>
+    <span class="xref xref-m2">Module 2: Layer 3 TCM mechanism directly drives readmission reduction — Stars rating connection</span>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="go(1)">← Back</button>
+    <button class="btn btn-primary" id="q2next" disabled onclick="go(3)">Final Scenario →</button>
+  </div>
+</div>
+</div>
+
+<!-- S3 — 12-MONTH OUTCOMES ABSTRACT -->
+<div class="scene-wrap" id="s3">
+<div class="scene-main">
+  <div class="scene-tag">Application 3 of 3 · Evidence Translation</div>
+  <h1 class="display">The 12-Month Outcomes<br><em>Conference Abstract</em></h1>
+  <p class="lead">You are submitting a 150-word abstract to the SHSMD Connections Annual Conference for a Year 1 outcomes presentation. The abstract must include study design, primary outcome, key finding, and policy implication. It must use current HEDIS measure nomenclature and correctly benchmark against the published evidence. Which version is publishable as written?</p>
+
+  <div class="choice-grid" id="q3choices">
+    <button class="choice-btn" onclick="answer(3,'a')"><span class="opt-letter">A</span><strong>Background:</strong> Non-emergency medical transportation (NEMT) reduces missed appointments. <strong>Methods:</strong> Retrospective cohort study comparing 240 NEMT-enrolled Medicaid patients to 240 propensity-matched controls at a 450-bed regional health system. <strong>Results:</strong> Transportation-attributable no-show rate decreased 38% in NEMT-enrolled patients vs. 2% in controls (p&lt;0.001). HbA1c Poor Control improved 1.2 percentage points vs. matched cohort. 30-day readmission rate for TCM-completed episodes: 12.4% vs. 18.1% (p=0.04). <strong>Conclusions:</strong> NEMT programs meeting OIG Safe Harbor criteria significantly reduce missed appointments and improve chronic disease outcomes. These findings exceed the pooled OR of 0.63 from Shekelle et al. (2022) and support NEMT as a cost-effective SDOH intervention. <em>Policy implication:</em> TJC NPG Goal 4 EP2 and IRS Schedule H alignment suggest NEMT should be standard in community benefit programming.</button>
+    <button class="choice-btn" onclick="answer(3,'b')"><span class="opt-letter">B</span><strong>Background:</strong> Non-emergency medical transportation (NEMT) reduces missed appointments. <strong>Methods:</strong> Retrospective cohort study comparing 240 NEMT-enrolled Medicaid patients to 240 propensity-matched controls at a 450-bed regional health system. <strong>Results:</strong> Transportation-attributable no-show rate decreased 38% in NEMT-enrolled patients vs. 2% in controls (p&lt;0.001). GSD (Glycemic Status Assessment) improved 1.2 percentage points vs. matched cohort. 30-day readmission rate for TCM-completed episodes: 12.4% vs. 18.1% (p=0.04). <strong>Conclusions:</strong> NEMT programs meeting OIG Safe Harbor criteria significantly reduce missed appointments and improve chronic disease outcomes. These findings align with the pooled OR of 0.63 from Shekelle et al. (2022) and support NEMT as a cost-effective SDOH intervention. <em>Policy implication:</em> TJC NPG Goal 4 EP2 and IRS Schedule H alignment suggest NEMT should be standard in community benefit programming.</button>
+    <button class="choice-btn" onclick="answer(3,'c')"><span class="opt-letter">C</span><strong>Background:</strong> Non-emergency medical transportation (NEMT) reduces missed appointments. <strong>Methods:</strong> Pre-post study of 240 NEMT-enrolled patients at a 450-bed regional health system, comparing no-show rates before and after program enrollment. <strong>Results:</strong> Transportation-attributable no-show rate decreased 38% post-enrollment. GSD improved 1.2 percentage points. <strong>Conclusions:</strong> Our results exceed the Shekelle 2022 meta-analysis benchmark (OR 0.63). NEMT programs should be widely adopted. <em>Policy implication:</em> CMS should mandate NEMT coverage in all Medicaid managed care contracts.</button>
+    <button class="choice-btn" onclick="answer(3,'d')"><span class="opt-letter">D</span><strong>Background:</strong> Transportation barriers are associated with missed care and worse health outcomes. <strong>Methods:</strong> Retrospective cohort study with propensity-matched controls (n=480). <strong>Results:</strong> 38% no-show reduction; HbA1c Poor Control improvement of 1.2 percentage points; 30-day readmission rate 12.4% vs. 18.1% for TCM episodes. <strong>Conclusions:</strong> Our program confirms Shekelle et al. (2022) findings and demonstrates multidimensional value. <em>Policy implication:</em> NEMT programs are an evidence-based SDOH intervention warranting health system investment and payer coverage.</button>
+  </div>
+  <div class="feedback-box" id="q3fb"></div>
+
+  <div class="xref-row">
+    <span class="xref xref-workbook">Workbook: M5.3 — Publication Planning Framework</span>
+    <span class="xref xref-m2">Module 2: Shekelle 2022 pooled OR 0.63 — correct benchmark · GSD (not "HbA1c Poor Control") per HEDIS MY 2024</span>
+  </div>
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="go(2)">← Back</button>
+    <button class="btn btn-primary" id="q3next" disabled onclick="go(4)">Review Expert Debrief →</button>
+  </div>
+</div>
+</div>
+
+<!-- S4 — DEBRIEF -->
+<div class="scene-wrap" id="s4">
+<div class="scene-main">
+  <div class="scene-tag">Module 5 · Expert Debrief</div>
+  <h1 class="display">Module 5 <em>Debrief</em></h1>
+  <p class="lead">Review your performance across the three application scenarios. The expert rationale below represents the standard expected of an executive presenting a mature NEMT program to a board, a commercial payer, and an academic venue.</p>
+
+  <div class="score-ring-wrap">
+    <div class="score-ring" id="scoreRing" style="--pct:0;">
+      <div class="score-inner">
+        <div class="num" id="debriefNum">0</div>
+        <div class="den">out of 3</div>
+      </div>
+    </div>
+  </div>
+  <p style="text-align:center;font-size:14px;color:var(--muted);max-width:560px;margin:0 auto 24px;" id="debriefMsg"></p>
+  <div id="debriefItems"></div>
+
+  <hr class="hr-section"/>
+  <div class="section-label">Module 5 Key Takeaways</div>
+  <div class="g2" style="margin-top:12px;">
+    <div class="card card-navy">
+      <div class="pill pill-mod" style="margin-bottom:10px;">📈 Maturation Is Predictable</div>
+      <p style="font-size:13px;color:rgba(255,255,255,.8);line-height:1.7;">The 3-year trajectory from $112,800 to $199,000 is not an optimistic projection — it is the documented pattern of layer activation: FFS and TCM available from Month 1, CCM and coding maturing at 90 days, VBC emerging at 12–18 months. A program that knows this curve boards it proactively rather than explaining underperformance reactively.<span class="cite" onclick="showCite(1)">1</span></p>
+    </div>
+    <div class="card card-mod">
+      <div class="pill pill-green" style="margin-bottom:10px;">💰 The Tipping-Point Metric</div>
+      <p style="font-size:13px;color:var(--ink);line-height:1.7;">The mitigation rate is the tipping-point metric for reinvestment, not the raw financial surplus. If the actual mitigation rate confirms the 50% assumption, marginal-cost expansion is justified. If it is below 45%, the behavioral gap must be closed before adding volume — otherwise the second cohort will replicate the underperformance of the first.</p>
+    </div>
+    <div class="card card-blue">
+      <div class="pill pill-blue" style="margin-bottom:10px;">🤝 Payer Negotiation Requires Clinical Data</div>
+      <p style="font-size:13px;color:var(--ink);line-height:1.7;">A commercial MA payer's medical director is not asking about trip volume — they are asking about readmission rates, Stars measures, and quality score impact. The TCM Layer 3 mechanism — NEMT enables the face-to-face visit that reduces readmissions — is the most compelling data point in any MA payer negotiation because readmissions directly affect Star ratings and benchmark payments.<span class="cite" onclick="showCite(4)">4</span></p>
+    </div>
+    <div class="card card-gold">
+      <div class="pill pill-gold" style="margin-bottom:10px;">📄 Terminology Matters in Publication</div>
+      <p style="font-size:13px;color:var(--ink);line-height:1.7;">Submitting an abstract to a peer-reviewed venue with "HbA1c Poor Control" in 2026 signals that the authors are not current with HEDIS measure nomenclature — the measure was renamed GSD in MY 2024.<span class="cite" onclick="showCite(3)">3</span> This is the kind of detail that peer reviewers flag in the first pass. It is also the kind of detail that distinguishes a program team operating at the current standard of practice from one that is not.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;border-color:rgba(5,150,105,.15);">
+    <div class="section-label" style="margin-bottom:10px;">Program Complete — Post-Training Action Items</div>
+    <p class="body-text" style="margin-bottom:10px;">You have completed all five modules of the Aqueduct Executive Training Program. Three actions should follow immediately from Module 5:</p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;gap:10px;font-size:13px;"><span style="background:var(--mod);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;font-size:11px;">1</span><span><strong>Submit IRB application at Day 90</strong> — not when you have data. This is the single most time-sensitive publication planning action and the most commonly deferred.</span></div>
+      <div style="display:flex;gap:10px;font-size:13px;"><span style="background:var(--mod);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;font-size:11px;">2</span><span><strong>Verify TJC NPG Goal 4 EP2 workflow</strong> — confirm that NEMT enrollment documentation in the EHR SDOH field is live and satisfies both the identification and referral linkage elements before your next survey cycle.</span></div>
+      <div style="display:flex;gap:10px;font-size:13px;"><span style="background:var(--mod);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;font-size:11px;">3</span><span><strong>Update your HEDIS quality dashboard</strong> to reflect GSD (not HbA1c Poor Control), CBP + BPC-E, and COL-E — before any board or payer presentation that references quality measure performance.</span></div>
+    </div>
+  </div>
+
+  <hr class="hr-section"/>
+  <div class="section-label">Complete the Training Program</div>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px;">
+    <div class="card" style="text-align:center;cursor:pointer;padding:16px 10px;" onclick="window.location.href='Module1.html'">
+      <div style="font-size:20px;margin-bottom:6px;">⚖️</div>
+      <div style="font-weight:700;color:var(--purple);font-size:12px;">M1 Review</div>
+      <div style="font-size:11px;color:var(--muted);">Regulatory</div>
+    </div>
+    <div class="card" style="text-align:center;cursor:pointer;padding:16px 10px;" onclick="window.location.href='Aqueduct_Module_2_demo.html'">
+      <div style="font-size:20px;margin-bottom:6px;">📊</div>
+      <div style="font-weight:700;color:var(--teal);font-size:12px;">M2 Review</div>
+      <div style="font-size:11px;color:var(--muted);">Revenue & VBC</div>
+    </div>
+    <div class="card" style="text-align:center;cursor:pointer;padding:16px 10px;" onclick="window.location.href='Module3.html'">
+      <div style="font-size:20px;margin-bottom:6px;">🧠</div>
+      <div style="font-weight:700;color:var(--sky);font-size:12px;">M3 Review</div>
+      <div style="font-size:11px;color:var(--muted);">Engagement</div>
+    </div>
+    <div class="card" style="text-align:center;cursor:pointer;padding:16px 10px;" onclick="window.location.href='Module4.html'">
+      <div style="font-size:20px;margin-bottom:6px;">⚙️</div>
+      <div style="font-weight:700;color:var(--amber);font-size:12px;">M4 Review</div>
+      <div style="font-size:11px;color:var(--muted);">Operations</div>
+    </div>
+    <div class="card" style="text-align:center;background:linear-gradient(135deg,var(--mod3),#fff);border-color:rgba(5,150,105,.2);padding:16px 10px;">
+      <div style="font-size:20px;margin-bottom:6px;">✓</div>
+      <div style="font-weight:700;color:var(--mod);font-size:12px;">M5 Complete</div>
+      <div style="font-size:11px;color:var(--muted);">Sustainability</div>
+    </div>
+  </div>
+
+  <div class="nav-row" style="margin-top:20px;">
+    <button class="btn btn-secondary" onclick="go(3)">← Back</button>
+    <button class="btn btn-primary" onclick="window.location.href='index.html'">Return to Aqueduct Platform →</button>
+  </div>
+</div>
+</div>
+
+</div><!-- /sceneContainer -->
+
+<script>
+// CITATIONS
+var CITES = {
+  1:{ title:'Aqueduct 3-Year Financial Trajectory — Layer Activation Timeline',
+      body:'The three-year trajectory reflects documented NEMT program maturation patterns: FFS (Layer 0) and TCM (Layer 3) are available from Month 1 if the program is well-designed; coding uplift (Layer 1) matures at 90 days with the Z75.3 audit; CCM (Layer 2) reaches full enrollment depth by Month 6; VBC earn-back (Layer 4) requires 12–18 months for quality scores to reflect NEMT-enabled visit completion. These are expected program characteristics, not delays.',
+      meta:'Aqueduct Executive Training · Module 5 · 3-Year Financial Trajectory · Consistent with NEMT program implementation literature' },
+  2:{ title:'Year 3 Strategic Threshold — Publication and Payer Negotiation Timing',
+      body:'Year 3 represents the strategic inflection point for NEMT programs: sufficient outcome data for peer-reviewed publication (2-year retrospective cohort with propensity-matched controls), full VBC earn-back validation through a complete ACO quality measurement cycle, and the financial surplus to self-fund second-cohort expansion. These three conditions together create the optimal timing for commercial MA payer negotiations and major grant applications.',
+      meta:'Aqueduct Executive Training · Module 5 · Sustainability Framework' },
+  3:{ title:'NCQA HEDIS MY 2026 — GSD Measure (formerly HbA1c Poor Control)',
+      body:'HbA1c Poor Control (>9%) was renamed to GSD (Glycemic Status Assessment for Patients With Diabetes) effective MY 2024. GSD now accepts Glucose Management Indicator (GMI) from continuous glucose monitors alongside traditional HbA1c laboratory results. The eligible population (ages 18–75 with diabetes) and inverse measure structure (lower is better) are unchanged. Using the old measure name in publications or board presentations after MY 2024 signals non-currency with current HEDIS specifications.',
+      meta:'NCQA HEDIS MY 2026 Technical Specifications · ncqa.org/hedis/measures/ · GSD effective MY 2024' },
+  4:{ title:'Balasubramanian et al. 2025 — Outpatient Follow-Up and 30-Day Readmissions',
+      body:'Balasubramanian I, Andres EB, Malhotra C. Outpatient follow-up and 30-day readmissions: a systematic review and meta-analysis. JAMA Network Open. 2025;8(11):e2541272. PMC12587199. 83 studies. Relative risk reduction 0.68 (95% CI 0.60–0.75). Post-discharge outpatient follow-up significantly reduces 30-day readmissions — the mechanism directly enabled by NEMT-facilitated TCM face-to-face visits. This is the evidence foundation for Layer 3 financial attribution and the readmission reduction data in commercial MA payer negotiations.',
+      meta:'doi:10.1001/jamanetworkopen.2025.41272 · PMID available via PMC12587199' },
+  5:{ title:'Publication Planning Framework — NEMT Quality Improvement Research',
+      body:'NEMT programs generate real-world evidence publishable in peer-reviewed journals when designed with a prospective IRB acknowledgment, propensity-matched control group, and consistent outcome measurement. The most commonly published design is a retrospective cohort study comparing NEMT-enrolled vs. matched controls. Publication serves two strategic functions: clinical credibility for program expansion and funding applications, and a documented record that shifts commercial payer conversations from "prove it works" to a specific published citation.',
+      meta:'Aqueduct Executive Training · Module 5 · Publication Planning Framework' },
+  6:{ title:'Shekelle et al. 2022 — NEMT Meta-Analysis as Benchmark',
+      body:'Shekelle PG, Begashaw MM, Miake-Lye IM, et al. Effect of interventions for non-emergent medical transportation: a systematic review and meta-analysis. BMC Public Health. 2022;22:799. Pooled OR 0.63 (95% CI 0.48–0.83) for missed appointments — 37% reduction. An individual program reporting a 38% no-show reduction "aligns with" the Shekelle pooled OR — it does not "exceed" it, because the pooled OR measures odds ratio, not percentage reduction. Using precise language when benchmarking against published evidence is a publication standard.',
+      meta:'doi:10.1186/s12889-022-13149-1 · PMID: 35449011 · PMC9026972' },
+  7:{ title:'Chaiyachati et al. 2018 — JAMA Internal Medicine Publication Precedent',
+      body:'Chaiyachati KH et al. JAMA Internal Medicine. 2018;178(3):383–389. Published by JAMA Internal Medicine — demonstrating that peer-reviewed NEMT research is accepted in high-impact general medicine journals, not only health services research venues. The Chaiyachati paper is also the most important design caution: a universal untargeted program showed no measurable effect. A targeted program with a 38% outcome can explicitly position itself as the successful design variant that Chaiyachati\'s control condition enabled to test.',
+      meta:'doi:10.1001/jamainternmed.2017.8336 · PMID: 29297082' },
+  8:{ title:'CMS Innovation Models — CMMI NEMT Relevance',
+      body:'Centers for Medicare & Medicaid Services Innovation Center (CMMI). ACO REACH, AHEAD Model, and CHART Model all include SDOH and transportation interventions as eligible activities. CMMI publishes Notices of Funding Availability (NOFAs) for new model opportunities on a rolling basis. Pre-application meetings with CMMI Innovation Advisors are available and recommended before formal application. A peer-reviewed publication significantly strengthens a CMMI model application.',
+      meta:'CMS Innovation Center · cmmi.cms.gov · Model opportunities updated rolling basis' },
+  9:{ title:'HRSA Health Center Program — Section 330 Funding',
+      body:'Health Resources and Services Administration. Health Center Program (Section 330 of the Public Health Service Act). Grants of $150K–$1M+ per year support access expansion including transportation for FQHC-affiliated programs. Annual application cycle. Health system applicants must have an existing FQHC designation or partnership with a designated FQHC. The CAA 2021 Section 209 statutory codification of NEMT strengthens the HRSA application narrative.',
+      meta:'HRSA Health Center Program · bphc.hrsa.gov · Annual cycle; Letter of Intent typically 30–60 days before application' },
+  10:{ title:'TJC NPG Goal 4 EP2 — Transportation Screening Accreditation Requirement',
+       body:'The Joint Commission National Performance Goal 4 (effective January 1, 2026): "The hospital prioritizes excellent health outcomes for all." Element of Performance 2 requires screening patients for health-related social needs — including transportation — and linking identified patients to a referral resource. A survey finding under NPG Goal 4 EP2 generates a Required Improvement (RI) designation reportable to the board. Previously NPSG.16.01.01 (effective July 1, 2023); reorganized into NPGs January 1, 2026.',
+       meta:'TJC NPG Goal 4 EP2 · Effective January 1, 2026 · R3 Report Issue 38 · jointcommission.org' },
+  11:{ title:'CMS ACO REACH PY2026 — Quality Withhold and SDOH Requirements',
+       body:'CMS ACO REACH (Realizing Equity, Access, and Community Health) Program Year 2026. Quality withhold: 5% of benchmark revenue, returned based on quality performance on specified measures. The TFU (Timely Follow-Up) measure directly rewards post-discharge outpatient visits within condition-specific windows — the clinical encounter that NEMT enables via TCM transport. For a median ACO, 5% of benchmark exceeds $200,000/year in at-risk revenue.',
+       meta:'CMS ACO REACH · PY2026 Participant Agreement · innovation.cms.gov/innovation-models/aco-reach' },
+  12:{ title:'IRS Schedule H — Community Benefit Scrutiny and 2027 CHNA Deadline',
+       body:'Internal Revenue Service. Instructions for Schedule H (Form 990) 2025. IRS announced audits of 35 nonprofit hospitals in June 2024 focusing on community benefit compliance. May 2025 TIGTA report (2025-100-019) recommended Congress clarify the community benefit standard. The 3-year CHNA cycle means programs identified in 2023–2026 CHNAs must show measurable implementation by 2027. Transportation programs reported under Part I, Line 7e (Community Health Improvement Services) count toward community benefit; Part II does not.',
+       meta:'IRS Instructions for Schedule H (Form 990) 2025 · irs.gov/pub/irs-pdf/i990sh.pdf · TIGTA Report 2025-100-019' },
+};
+
+function showCite(n){ var d=CITES[n]; if(!d) return; document.getElementById('cpTitle').textContent=d.title; document.getElementById('cpBody').textContent=d.body; document.getElementById('cpMeta').textContent=d.meta; document.getElementById('citePanel').classList.add('show'); }
+function closeCite(){ document.getElementById('citePanel').classList.remove('show'); }
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeCite(); });
+
+// STATE
+var currentF=1, inSim=false, currentS=1, score=0, TOTAL_Q=3;
+var answers={};
+var F_LABELS=['3-Year Trajectory','KPI Architecture','Publication','Funding Matrix','Future Mandates'];
+var S_LABELS=['CFO Question','MA Payer','Abstract','Debrief'];
+
+// 3-YEAR TRAJECTORY
+var TRAJ_DATA = {
+  1: { layers:[{l:'FFS Base',v:82800,color:'#0B1F35',max:99000},{l:'Coding Layer',v:5000,color:'#0A8B7F',max:10000},{l:'CCM Incremental',v:10000,color:'#0369A1',max:33000},{l:'TCM Net',v:15000,color:'#6D28D9',max:22000},{l:'VBC Earn-back',v:0,color:'#B45309',max:35000}] },
+  2: { layers:[{l:'FFS Base',v:91500,color:'#0B1F35',max:99000},{l:'Coding Layer',v:8700,color:'#0A8B7F',max:10000},{l:'CCM Incremental',v:26656,color:'#0369A1',max:33000},{l:'TCM Net',v:19067,color:'#6D28D9',max:22000},{l:'VBC Earn-back',v:20000,color:'#B45309',max:35000}] },
+  3: { layers:[{l:'FFS Base',v:99000,color:'#0B1F35',max:99000},{l:'Coding Layer',v:10000,color:'#0A8B7F',max:10000},{l:'CCM Incremental',v:33000,color:'#0369A1',max:33000},{l:'TCM Net',v:22000,color:'#6D28D9',max:22000},{l:'VBC Earn-back',v:35000,color:'#B45309',max:35000}] },
+};
+
+function buildBars(year) {
+  var el = document.getElementById('bars'+year);
+  if (!el) return;
+  var td = TRAJ_DATA[year];
+  el.innerHTML = td.layers.map(function(lr){
+    var pct = Math.round(lr.v/lr.max*100);
+    var fmtV = lr.v > 0 ? '$'+Math.round(lr.v/1000)+'K' : 'Not yet active';
+    return '<div class="layer-bar-item">'
+      +'<div class="layer-bar-label">'+lr.l+'</div>'
+      +'<div class="layer-bar-track"><div class="layer-bar-fill" style="width:0%;background:'+lr.color+';transition:width .7s ease;" data-pct="'+pct+'"><span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.85);">'+(lr.v>0?fmtV:'')+'</span></div></div>'
+      +'<div class="layer-bar-val">'+fmtV+'</div>'
+      +'</div>';
+  }).join('');
+  setTimeout(function(){ el.querySelectorAll('.layer-bar-fill').forEach(function(b){ b.style.width=b.getAttribute('data-pct')+'%'; }); }, 50);
+}
+
+function selectYear(y) {
+  [1,2,3].forEach(function(i){
+    document.getElementById('tb'+i).classList.toggle('active', i===y);
+    document.getElementById('tp'+i).classList.toggle('active', i===y);
+  });
+  buildBars(y);
+}
+
+// KPI BUILDER
+var kpiState = {};
+function toggleKPI(n){
+  var el=document.getElementById('kpi'+n);
+  var isOpen=el.classList.contains('open');
+  document.querySelectorAll('.kpi-item').forEach(function(x){ x.classList.remove('open'); document.getElementById('kpic'+x.id.replace('kpi','')).style.display='none'; });
+  if(!isOpen){ el.classList.add('open'); document.getElementById('kpic'+n).style.display='flex'; }
+}
+function setKPI(n,status,btn){
+  kpiState[n]=status;
+  var el=document.getElementById('kpi'+n);
+  el.classList.remove('tracking','not-tracking'); el.classList.add(status);
+  var badge=document.getElementById('kpib'+n);
+  badge.className='kpi-status-badge '+(status==='tracking'?'tracking':'not-tracking');
+  badge.textContent=status==='tracking'?'Tracking':'Not Tracking';
+  el.querySelectorAll('.kpi-btn').forEach(function(b){ b.classList.remove('sel'); });
+  btn.classList.add('sel');
+  updateKPIScore();
+}
+function updateKPIScore(){
+  var tracking=0, notTracking=0;
+  for(var i=1;i<=9;i++){ if(kpiState[i]==='tracking') tracking++; else if(kpiState[i]==='not-tracking') notTracking++; }
+  var assessed=tracking+notTracking;
+  var pct=Math.round(tracking/9*100);
+  document.getElementById('kpiRing').style.setProperty('--kpipct',pct);
+  document.getElementById('kpiScoreNum').textContent=tracking+'/9';
+  var vt=document.getElementById('kpiVTitle'), vs=document.getElementById('kpiVSub');
+  if(assessed===0){ vt.textContent='Click each KPI to expand and mark tracking status'; return; }
+  if(tracking===9){ vt.textContent='✓ All 9 KPIs tracked — dashboard is publication and payer-negotiation ready'; vt.style.color='var(--mod)'; vs.textContent='Your program can support a peer-reviewed publication submission, a commercial MA payer negotiation, and a grant application with outcome data.'; }
+  else if(notTracking>0){ vt.textContent=notTracking+' KPI'+(notTracking>1?'s':'')+' not tracking — gaps in board reporting and payer negotiation readiness'; vt.style.color='var(--red)'; vs.textContent='Missing KPIs create gaps in the evidence package required for publication, payer negotiations, and grant applications.'; }
+  else { vt.textContent=tracking+' of 9 KPIs tracking · '+(9-assessed)+' not yet assessed'; vt.style.color='var(--mod)'; vs.textContent='Complete all 9 assessments for a full dashboard readiness picture.'; }
+}
+
+// PUBLICATION ITEMS
+function togglePub(n){
+  var el=document.getElementById('pub'+n), isOpen=el.classList.contains('open');
+  document.querySelectorAll('.pub-item').forEach(function(x){ x.classList.remove('open'); });
+  if(!isOpen) el.classList.add('open');
+}
+
+// FUNDING MATRIX
+var fundState={}, FUND_RANGES={1:'$1M+',2:'$150K–$1M',3:'$25K–$500K',4:'$100K–$5M',5:'$250K–$3M',6:'Varies',7:'$50K–$500K'};
+var FUND_LOW={1:1000000,2:150000,3:25000,4:100000,5:250000,6:50000,7:50000};
+function toggleFund(n){
+  var el=document.getElementById('fi'+n), isOpen=el.classList.contains('open');
+  document.querySelectorAll('.fund-item').forEach(function(x){ x.classList.remove('open'); document.querySelectorAll('[id^="fc"]').forEach(function(c){ c.style.display='none'; }); });
+  if(!isOpen){ el.classList.add('open'); document.getElementById('fc'+n).style.display='flex'; }
+}
+function setFund(n,status,btn){
+  fundState[n]=status;
+  var el=document.getElementById('fi'+n);
+  el.classList.remove('pursuing','not-pursuing'); if(status==='pursuing') el.classList.add('pursuing'); else el.classList.add('not-pursuing');
+  el.querySelectorAll('.fund-btn').forEach(function(b){ b.classList.remove('sel'); }); btn.classList.add('sel');
+  updateFundScore();
+}
+function updateFundScore(){
+  var pursuing=[], total=0;
+  for(var i=1;i<=7;i++){ if(fundState[i]==='pursuing'){ pursuing.push(i); total+=FUND_LOW[i]; } }
+  var el=document.getElementById('fundSummaryText');
+  if(pursuing.length===0){ el.textContent='Mark sources as Pursuing to see your estimated annual funding pipeline.'; return; }
+  el.innerHTML='<strong>'+pursuing.length+' source'+(pursuing.length>1?'s':'')+' in pursuit</strong> · Conservative pipeline estimate (low end of ranges): <span style="font-family:var(--mono);font-weight:700;color:var(--mod);">$'+total.toLocaleString()+'</span> · Note: ranges overlap; not all sources will close in the same cycle.';
+}
+
+// MANDATE TIMELINE
+function toggleMandate(n){
+  var el=document.getElementById('mt'+n), isOpen=el.classList.contains('open');
+  document.querySelectorAll('.mandate-item').forEach(function(x){ x.classList.remove('open'); });
+  if(!isOpen) el.classList.add('open');
+}
+
+// NAVIGATION
+function goF(n){ document.getElementById('f'+currentF).classList.remove('active'); currentF=n; document.getElementById('f'+n).classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); initProgress(); }
+function enterSim(){ document.getElementById('f'+currentF).classList.remove('active'); inSim=true; currentS=1; document.getElementById('s1').classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); initProgress(); }
+function go(n){ document.getElementById('s'+currentS).classList.remove('active'); currentS=n; document.getElementById('s'+n).classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); if(n===4) renderDebrief(); initProgress(); }
+
+// PROGRESS DOTS
+function initProgress(){
+  var p1=document.getElementById('p1Dots'); p1.innerHTML='';
+  F_LABELS.forEach(function(lbl,i){
+    var fi=i+1, d=document.createElement('div');
+    var isActive=!inSim&&fi===currentF, isDone=!inSim?fi<currentF:true;
+    d.className='prog-dot'+(isActive?' active':'')+(isDone&&!isActive?' done':'');
+    d.textContent=fi; d.setAttribute('data-label',lbl);
+    d.addEventListener('click',function(){ if(!inSim) goF(fi); });
+    p1.appendChild(d);
+  });
+  var p2=document.getElementById('p2Dots'); p2.innerHTML='';
+  S_LABELS.forEach(function(lbl,i){
+    var si=i+1, d=document.createElement('div');
+    var isActive=inSim&&si===currentS, isDone=inSim&&si<currentS;
+    d.className='prog-dot'+(isActive?' active':'')+(isDone?' done':'')+(inSim?'':' locked');
+    d.textContent=si; d.setAttribute('data-label',lbl);
+    d.addEventListener('click',function(){ if(inSim&&si<=currentS) go(si); });
+    p2.appendChild(d);
+  });
+  document.getElementById('phase2Block').style.opacity=inSim?'1':'.4';
+  var pill=document.getElementById('phasePill');
+  pill.textContent=inSim?'Application':'Foundation';
+  pill.className='prog-phase-pill '+(inSim?'simulation':'foundation');
+  document.getElementById('progScore').textContent='Score: '+score+' / '+TOTAL_Q;
+}
+
+// SCORED DECISIONS
+var Q = {
+  1:{ correct:'b', feedback:{
+    a:{ ok:false, title:'✗ Returns surplus without validating the reinvestment thesis',
+        body:'Returning the full surplus to the operating budget without evaluating reinvestment foregoes the marginal-cost expansion advantage that a mature program possesses. The second cohort operates on the same vendor infrastructure, EHR integrations, and behavioral design — its marginal cost per patient is significantly below the first cohort\'s. Returning the surplus is appropriate only if the mitigation rate is below 45% and the behavioral gap has not been diagnosed and addressed. Without checking the tipping-point metric first, the decision is premature.' },
+    b:{ ok:true, title:'✓ Correct — Mitigation rate as the tipping-point metric with conditional logic',
+        body:'Response B correctly identifies the actual mitigation rate vs. the 50% base case assumption as the tipping-point metric — not the raw financial surplus, not the VBC score delta, and not the absolute ROI. The logic is precise: if the mitigation rate confirms the base case assumption (≥50%), the financial model is validated and marginal-cost expansion is justified because the same behavioral design, vendor infrastructure, and EHR integrations will generate proportional additional value. If the mitigation rate is below 45%, scaling before closing the behavioral gap replicates the underperformance of the first cohort at larger scale. This conditional logic — reinvest if and only if the mitigation rate is confirmed — is the standard of financial rigor expected at board level.' },
+    c:{ ok:false, title:'✗ Mandate-driven scaling ignores operational readiness',
+        body:'Reinvesting the full surplus because future mandates will require NEMT regardless conflates the regulatory imperative with operational readiness. A program scaled before its behavioral gaps are diagnosed and closed will underperform — and a scaled underperforming program is harder to diagnose and correct than a contained one. The future mandates create urgency for program existence, not for program scaling before the mitigation rate is validated.' },
+    d:{ ok:false, title:'✗ VBC score delta is a lagging indicator, not the tipping-point metric',
+        body:'The ACO REACH quality score delta is a meaningful KPI but it is a 12-18 month lagging indicator of program performance — it confirms that Layer 4 VBC earn-back is materializing, but it does not validate whether the base case financial model assumption is correct. The mitigation rate is the leading operational indicator that determines whether expansion will produce proportional value. Expanding the at-risk pool without adding enrollment volume (the proposed response in option D) also conflates two distinct financial strategies.' }
+  }},
+  2:{ correct:'b', feedback:{
+    a:{ ok:false, title:'✗ Volume and satisfaction data without clinical outcomes is insufficient',
+        body:'A commercial MA payer medical director asking about NEMT data is asking about readmission rates, Stars measures, and quality score impact — not trip volume or patient satisfaction. Volume data says the program ran; clinical outcomes data says what the program accomplished. "2,400 trips" and "NPS 8.6" are program activity metrics, not the clinical evidence that justifies a supplemental benefit contract. The per-ride fee structure also misaligns incentives: a per-ride arrangement creates no shared stake in the quality outcome the payer is trying to achieve.' },
+    b:{ ok:true, title:'✓ Correct — Clinical outcomes package aligned to payer incentives, PMPM structure',
+        body:'Response B is correct for three reasons. First, it presents clinical outcomes data in the categories a payer medical director cares about: no-show reduction (access utilization), GSD improvement (chronic disease management and Stars quality measures), and readmission rate for TCM episodes (the single metric most likely to influence a Stars-driven supplemental benefit decision, because readmissions directly affect the CMS Stars rating and benchmark payment). Second, it benchmarks against the Shekelle meta-analysis correctly — using "align with" rather than "exceed" because the meta-analysis reports an OR, not a percentage reduction. Third, the PMPM capitated structure aligns incentives: the payer knows their cost basis and both parties benefit from efficient utilization management.' },
+    c:{ ok:false, title:'✗ Internal ROI data is not the right currency for a payer negotiation',
+        body:'Presenting the internal financial model ($199,000 value, 2.26× ROI) to a commercial payer tells them how much the program benefits your health system — not how much it benefits their members\' health outcomes and their Stars rating. A shared savings arrangement requiring the payer to absorb your program cost ($88,000) and share only the upside is also commercially unattractive to a payer that has no visibility into your cost structure. The correct currency is clinical outcomes data mapped to the payer\'s own quality incentives.' },
+    d:{ ok:false, title:'✗ Presenting published literature without your own data is weak at Year 3',
+        body:'By Year 3, you should have your own outcomes data — not just citations from Shekelle 2022 and Chaiyachati 2018. A commercial payer approaching you for a 2027 contract expects to see your program\'s actual performance, not a literature review. The "grant from your community benefit fund" framing also misunderstands the payer\'s position: a commercial MA payer is not a foundation — they are entering a contract for a supplemental benefit that affects their Stars rating, not making a community benefit investment.' }
+  }},
+  3:{ correct:'b', feedback:{
+    a:{ ok:false, title:'✗ Uses "HbA1c Poor Control" — outdated HEDIS nomenclature as of MY 2024',
+        body:'Abstract A is nearly correct but contains one disqualifying error: "HbA1c Poor Control" was renamed to GSD (Glycemic Status Assessment for Patients With Diabetes) effective MY 2024. Using the old measure name in a 2026 submission signals that the authors are not current with HEDIS specifications — a detail peer reviewers will flag immediately. Additionally, the phrase "exceed the pooled OR" is technically incorrect: the Shekelle 2022 pooled OR (0.63) measures odds ratio, not percentage reduction. A 38% no-show reduction "aligns with" the meta-analysis; it does not exceed the OR.' },
+    b:{ ok:true, title:'✓ Correct — Current HEDIS nomenclature, precise benchmarking, sound design',
+        body:'Abstract B uses GSD (the current HEDIS MY 2024+ measure name), correctly benchmarks against the Shekelle meta-analysis using "align with" (not "exceed"), and uses the correct propensity-matched cohort design that is publishable in peer-reviewed venues. Every element is technically accurate: study design (retrospective cohort with propensity-matched controls), primary outcome (38% no-show reduction with p-value), secondary outcomes (GSD improvement, readmission rate), and policy implication (TJC and IRS alignment supporting NEMT as standard community benefit). This abstract is submittable to SHSMD, NACHC, and as a precursor to a full journal submission without revision.' },
+    c:{ ok:false, title:'✗ Pre-post design without matched controls is not publishable in peer-reviewed venues',
+        body:'A pre-post design without a control group cannot rule out confounding — patients enrolled in an NEMT program may have changed their attendance behavior for reasons unrelated to the program (seasonal variation, new physician, disease course). Peer reviewers at JAMA Network Open, Health Affairs, or even SHSMD\'s academic track will reject a pre-post design without a comparator as insufficient to establish a causal relationship. The Shekelle benchmark comparison also overclaims: saying "our results exceed Shekelle 2022" without reporting the OR or confidence interval is not the standard.' },
+    d:{ ok:false, title:'✗ Uses "HbA1c Poor Control" — same outdated nomenclature error as option A',
+        body:'Abstract D uses the old measure name "HbA1c Poor Control" rather than GSD — the same disqualifying error as option A, despite using a correct propensity-matched design. The abstract also omits the p-value for the primary outcome and the specific benchmark comparison. The correct answer is B, which uses GSD, includes p-values, and benchmarks correctly.' }
+  }}
+};
+
+function answer(q,choice){
+  if(answers['q'+q]!==undefined) return;
+  var qd=Q[q], fd=qd.feedback[choice]||{ok:false,title:'No feedback',body:''};
+  answers['q'+q]=fd.ok; if(fd.ok) score++;
+  var container=document.getElementById('q'+q+'choices');
+  container.querySelectorAll('.choice-btn').forEach(function(btn,i){
+    var l='abcd'[i]; btn.disabled=true;
+    if(l===qd.correct) btn.classList.add('reveal-correct');
+    else if(l===choice&&!fd.ok) btn.classList.add('selected-wrong');
+    else if(l===choice&&fd.ok) btn.classList.add('selected-correct');
+    else btn.classList.add('dimmed');
+  });
+  var fb=document.getElementById('q'+q+'fb');
+  fb.className='feedback-box '+(fd.ok?'correct':'wrong');
+  fb.style.display='block';
+  fb.innerHTML='<h4>'+fd.title+'</h4><p>'+fd.body+'</p>';
+  document.getElementById('q'+q+'next').disabled=false;
+  initProgress();
+}
+
+// DEBRIEF
+var Q_TITLES={
+  1:'Application 1 — The CFO Reinvestment Question (Strategic Planning)',
+  2:'Application 2 — The Commercial MA Payer Negotiation (Revenue Expansion)',
+  3:'Application 3 — The 12-Month Outcomes Abstract (Evidence Translation)'
+};
+var CORRECT_ANSWERS={
+  1:'B — Tipping-point metric is actual mitigation rate vs. 50% base case: if ≥50%, reinvest for marginal-cost second cohort; if <45%, close behavioral gap first.',
+  2:'B — Present clinical outcomes data (38% no-show reduction, GSD improvement, 12.4% vs. 18.1% readmission for TCM); propose PMPM capitated structure ($3.50 PMPM) aligned to payer quality incentives.',
+  3:'B — Uses current HEDIS nomenclature (GSD, not "HbA1c Poor Control"), correct benchmarking ("align with" Shekelle OR, not "exceed"), propensity-matched cohort design, and specific p-values.'
+};
+var EXPERT_BRIEF={
+  1:'The mitigation rate is the tipping-point metric because it is the operational variable that determines whether expansion produces proportional value. Future mandates create urgency for program existence; operational validation creates the basis for scaling. These are two different decisions requiring two different data points.',
+  2:'A commercial MA payer\'s decision to include NEMT as a supplemental benefit turns on three things: readmission rates (Stars rating impact), quality measure performance (HEDIS-linked Stars quality measures), and a PMPM cost structure that gives them budget certainty. The TCM Layer 3 mechanism — NEMT enables the face-to-face visit that reduces readmissions — is the single most persuasive data point in any MA payer negotiation.',
+  3:'Using "HbA1c Poor Control" in a 2026 submission signals non-currency with current HEDIS specifications. GSD (Glycemic Status Assessment) replaced the old name effective MY 2024. This level of terminological precision is what distinguishes a program operating at the current standard of practice — which is also the standard peer reviewers apply in the first pass.'
+};
+
+function renderDebrief(){
+  var pct=Math.round((score/TOTAL_Q)*100);
+  document.getElementById('scoreRing').style.setProperty('--pct',pct);
+  document.getElementById('debriefNum').textContent=score;
+  var msgs=['Review each scenario carefully — the three decisions involve strategic planning precision, payer negotiation technique, and publication readiness, each with distinct performance consequences.','Good progress. The scenario you missed reflects a nuanced judgment call where the details matter. Review the expert rationale.','Excellent. You demonstrated strategic, commercial, and academic precision across all three scenarios. You are ready to lead a mature NEMT program at board and payer level.'];
+  document.getElementById('debriefMsg').textContent=msgs[Math.min(score,2)];
+  var container=document.getElementById('debriefItems'); container.innerHTML='';
+  [1,2,3].forEach(function(q){
+    var wasCorrect=answers['q'+q]===true;
+    var div=document.createElement('div'); div.className='debrief-card';
+    div.innerHTML='<h4>'+Q_TITLES[q]+'</h4>'
+      +'<div class="debrief-verdict '+(wasCorrect?'ok':'ng')+'">'+(wasCorrect?'✓ Correct':'✗ Incorrect')+'</div>'
+      +'<p style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:5px;">Correct answer: '+CORRECT_ANSWERS[q]+'</p>'
+      +'<div class="debrief-expert">'+EXPERT_BRIEF[q]+'</div>';
+    container.appendChild(div);
+  });
+}
+
+// INIT
+initProgress();
+buildBars(1);
+</script>
+</body>
+</html>
